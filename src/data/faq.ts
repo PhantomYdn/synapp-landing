@@ -18,7 +18,11 @@ export const homepageFaqs: FaqItem[] = [
   },
   {
     question: 'Is SynApp safe and compliant?',
-    answer: 'SynApp is built with enterprise-grade security practices. Data is handled in accordance with standard privacy regulations. Enterprise plans include additional compliance options and custom data retention settings.',
+    answer: 'SynApp provides administrator access controls, scoped integration tokens and an audit log. Discuss your deployment, retention and compliance requirements with our team; these features alone do not establish regulatory certification.',
+  },
+  {
+    question: 'Can I connect an AI assistant?',
+    answer: 'Yes. Use the built-in MCP server with a client that supports bearer tokens. Create an expiring token with the permissions it needs. Settings and security management remain in the browser; OAuth-only connectors are not supported.',
   },
   {
     question: 'What if I manage chats with thousands of users?',

@@ -4,6 +4,7 @@ export interface Feature {
   description: string
   detail: string
   screenshotLabel: string
+  documentationLink?: string
   icon: string
 }
 
@@ -62,7 +63,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         id: 'admins',
         title: 'Admin Access',
-        description: 'Grant or revoke access to the SynApp admin console itself. Admins added here gain full management access on their next login.',
+        description: 'Grant or revoke access to the SynApp admin console itself. Admins can sign in to manage the application; changes to existing sessions take effect within 60 seconds.',
         detail: 'The super admin configured at deployment can\'t be removed from this page.',
         screenshotLabel: 'Admins page — list and Add admin dialog',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
@@ -95,14 +96,14 @@ export const featureGroups: FeatureGroup[] = [
   {
     id: 'messaging',
     title: 'Messaging & Broadcasts',
-    description: 'Send a Markdown-formatted message to a filtered set of chats or users — verified before it goes out.',
+    description: 'Send a formatted message to a filtered set of chats or users — verified before it goes out.',
     features: [
       {
         id: 'broadcasts',
         title: 'Broadcast Messaging',
-        description: 'Compose a message with the Telegram Markdown editor and an optional image, then send it to every selected chat or user at once. Test send delivers it to yourself first, so you can check the formatting before it reaches anyone else.',
+        description: 'Compose a message with the Regular or Rich message editor and an optional image, then send it to every selected chat or user at once. Test to myself delivers it to yourself first, so you can check the formatting before it reaches anyone else.',
         detail: 'Filter chats by tag first, so a broadcast reaches exactly the group you intended — nothing more.',
-        screenshotLabel: 'Send message dialog — Markdown editor with Test send option',
+        screenshotLabel: 'Send message dialog — message composition and test delivery',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.52 16.92z"/></svg>`,
       },
     ],
@@ -119,6 +120,74 @@ export const featureGroups: FeatureGroup[] = [
         detail: 'As soon as someone starts the bot in Telegram, SynApp auto-resolves and links their pre-created record — no manual matching required.',
         screenshotLabel: 'Invitations page — pending invites with Resend and Revoke actions',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+      },
+    ],
+  },
+{
+  "id": "daily-work",
+  "title": "Daily Work in the Console and Telegram",
+  "description": "Find records quickly, review changes and give members a personal portal.",
+  "features": [
+    {
+      "id": "quick-search",
+      "title": "Application-wide Search",
+      "description": "Search chats, users, invitations and tags from any admin page with Ctrl/Cmd+K or the phone navigation.",
+      "detail": "Choose entity types, use typo-tolerant matching and return to your results with Back.",
+      "screenshotLabel": "Application-wide Search",
+      "documentationLink": "/docs/search.html",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M4 4h16v16H4zM8 8h8M8 12h8M8 16h5\"/></svg>"
+    },
+    {
+      "id": "mini-app",
+      "title": "Telegram Mini App and Member Portal",
+      "description": "Open the console inside Telegram with automatic sign-in. Members see their own invitations, chats and profile.",
+      "detail": "Share a chat link or use /manage to open its page; access follows the signed-in account.",
+      "screenshotLabel": "Telegram Mini App and Member Portal",
+      "documentationLink": "/docs/mini_app.html",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M4 4h16v16H4zM8 8h8M8 12h8M8 16h5\"/></svg>"
+    },
+    {
+      "id": "audit-log",
+      "title": "Administrator Audit Log",
+      "description": "Filter recorded administrative changes by actor, action, target, result and time.",
+      "detail": "Open linked entities, check task outcomes and export the loaded page. The journal is read-only.",
+      "screenshotLabel": "Administrator Audit Log",
+      "documentationLink": "/docs/user_guide.html#audit-log",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M4 4h16v16H4zM8 8h8M8 12h8M8 16h5\"/></svg>"
+    },
+    {
+      "id": "member-activity",
+      "title": "Member Activity and Alerts",
+      "description": "Find members with no recently observed messages and receive bot alerts about failed tasks and errors.",
+      "detail": "Activity reflects messages seen by the bot. Enable collection and start the bot before relying on alerts.",
+      "screenshotLabel": "Member Activity and Alerts",
+      "documentationLink": "/docs/use_cases.html#_9-finding-quiet-members-and-hearing-about-problems-first",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M4 4h16v16H4zM8 8h8M8 12h8M8 16h5\"/></svg>"
+    }
+  ]
+},
+  {
+    id: 'integrations',
+    title: 'API & AI Integrations',
+    description: 'Connect scripts and compatible AI assistants to operational tools with expiring tokens and explicit permissions.',
+    features: [
+      {
+        id: 'rest-api',
+        documentationLink: '/docs/integrations.html',
+        title: 'REST API with Access Tokens',
+        description: 'A documented REST API supports filtered lists, bulk changes, rules, broadcasts, tasks and logs. Choose read, manage, messages, automation and diagnostics permissions for expiring tokens. Settings and security administration stay in the browser.',
+        detail: 'Interactive OpenAPI docs ship with the app. Recorded administrative changes identify the token owner; revocation takes up to 60 seconds across servers.',
+        screenshotLabel: 'Settings → API access — token list and Create token dialog',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+      },
+      {
+        id: 'mcp-server',
+        documentationLink: '/docs/integrations.html#connect-an-ai-assistant',
+        title: 'MCP Server for AI Assistants',
+        description: 'SynApp speaks the Model Context Protocol, so Claude, IDE agents and internal assistants can run the console in plain language: find inactive members, tag them, preview what a rule would do, start a rescan, or draft and send a broadcast. Each tool maps to one console operation and respects the token\'s scopes.',
+        detail: 'Built into SynApp. Connect an MCP client that supports a fixed bearer token; OAuth-only connectors are not supported in this release.',
+        screenshotLabel: 'Claude Code calling SynApp tools — list_chat_members and add_tags_to_users',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M9 17h6"/></svg>`,
       },
     ],
   },
@@ -165,7 +234,7 @@ export const featureGroups: FeatureGroup[] = [
 export const homepageFeatures = [
   {
     title: 'Bulk Operations',
-    description: 'Act on dozens of users across multiple chats in seconds. Kick, mute, restrict — at scale.',
+    description: 'Add or remove members, apply tags and send messages across selected chats and users.',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`,
   },
   {
@@ -185,12 +254,12 @@ export const homepageFeatures = [
   },
   {
     title: 'User & Chat Visibility',
-    description: 'See every user, every chat, every action in one unified dashboard. Nothing is hidden.',
+    description: 'Browse known users and chats, inspect memberships and review recorded administrative changes.',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
   },
   {
     title: 'Admin Control',
-    description: 'Role-based access for your team. Invite collaborators with exactly the right permissions.',
+    description: 'Give administrators access to the console while regular members use their own portal. Scope integration tokens to the operations they need.',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
   },
 ]
