@@ -28,14 +28,15 @@
                             class="feature-item reveal"
                             :class="`reveal--delay-${(fi % 3) + 1}`"
                         >
-                            <div class="feature-item__layout" :class="{ 'feature-item__layout--reverse': fi % 2 !== 0 }">
+                            <div class="feature-item__layout" :class="{ 'feature-item__layout--reverse': fi % 2 !== 0, 'feature-item__layout--text': feature.documentationLink }">
                                 <div class="feature-item__content">
                                     <div class="feature-item__icon" aria-hidden="true" v-html="feature.icon"></div>
                                     <h3 class="feature-item__title">{{ feature.title }}</h3>
                                     <p class="feature-item__desc">{{ feature.description }}</p>
                                     <p class="feature-item__detail">{{ feature.detail }}</p>
+                                    <a v-if="feature.documentationLink" :href="feature.documentationLink">Read the guide</a>
                                 </div>
-                                <div class="feature-item__media">
+                                <div v-if="!feature.documentationLink" class="feature-item__media">
                                     <ScreenshotPlaceholder :label="feature.screenshotLabel" ratio="13/9" :src="baseScreenShotPath + feature.id + '.png'" />
                                 </div>
                             </div>
@@ -61,7 +62,7 @@
                 <div class="roadmap-note reveal">
                     <div class="roadmap-note__inner">
                         <p class="roadmap-note__text">
-                            SynApp is actively developed. Additional capabilities including advanced analytics, custom webhook triggers, and deeper API access are on the roadmap. <RouterLink to="/contact/">Reach out</RouterLink> if you have a specific requirement.
+                            SynApp is actively developed. The guides describe the current application. Custom analytics and additional integrations require a separate scope discussion. <RouterLink to="/contact/">Reach out</RouterLink> if you have a specific requirement.
                         </p>
                     </div>
                 </div>
@@ -307,5 +308,15 @@ useRevealOnScroll()
 .roadmap-note__text a {
     color: var(--color-accent-blue);
     font-weight: 500;
+}
+
+.feature-item__layout--text {
+    grid-template-columns: 1fr;
+    direction: ltr;
+    max-width: 70ch;
+}
+
+.feature-item__content a {
+    color: var(--color-accent-blue);
 }
 </style>

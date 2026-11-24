@@ -45,13 +45,19 @@ export default defineConfig({
     nav: [
       { text: 'User Guide', link: '/user_guide' },
       { text: 'Use Cases', link: '/use_cases' },
-      // { text: '← Back to site', link: 'https://static.diodlab.xyz' },
+      { text: 'Website', link: SITE_URL },
     ],
 
     sidebar: [
       {
         text: 'Getting started',
-        items: [{ text: 'Introduction', link: '/' }],
+        items: [
+          { text: 'Introduction', link: '/' },
+          { text: 'Mini App setup', link: '/mini_app' },
+          { text: 'Message editor', link: '/message_editor' },
+          { text: 'Search and filters', link: '/search' },
+          { text: 'API tokens and AI assistants', link: '/integrations' },
+        ],
       },
       {
         text: 'User Guide',
@@ -71,8 +77,13 @@ export default defineConfig({
           { text: 'Tags', link: '/user_guide#tags' },
           { text: 'Invitations', link: '/user_guide#invitations' },
           { text: 'Tasks', link: '/user_guide#tasks' },
+          { text: 'Audit log', link: '/user_guide#audit-log' },
           { text: 'Error logs', link: '/user_guide#error-logs' },
           { text: 'Settings', link: '/user_guide#settings' },
+          { text: 'My sessions', link: '/user_guide#my-sessions' },
+          { text: 'Member portal', link: '/user_guide#the-member-portal' },
+          { text: 'Inside Telegram', link: '/user_guide#using-synapp-inside-telegram' },
+          { text: 'Quick search', link: '/user_guide#application-wide-quick-search' },
           { text: 'Working with tables', link: '/user_guide#working-with-tables-shared-features' },
         ],
       },
@@ -88,7 +99,10 @@ export default defineConfig({
           { text: 'Automating with rules', link: '/use_cases#_5-automating-access-with-tags-and-rules' },
           { text: 'Auditing chat membership', link: '/use_cases#_6-auditing-who-is-actually-in-your-chats' },
           { text: 'Validating from Telegram', link: '/use_cases#_7-validating-team-membership-from-inside-telegram' },
-          { text: 'Preparing access before bot start', link: '/use_cases#_8-preparing-chat-access-before-a-user-starts-the-bot' },
+          { text: 'Manage inside Telegram', link: '/use_cases#_8-managing-a-chat-without-leaving-telegram' },
+          { text: 'Member activity and alerts', link: '/use_cases#_9-finding-quiet-members-and-hearing-about-problems-first' },
+          { text: 'Preparing access before bot start', link: '/use_cases#_10-preparing-chat-access-before-a-user-starts-the-bot' },
+          { text: 'Use an AI assistant', link: '/use_cases#_11-running-the-console-from-an-ai-assistant' },
         ],
       },
     ],
