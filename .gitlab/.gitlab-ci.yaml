@@ -45,3 +45,14 @@ deploy_production:
     - ssh -p 2222 -i ~/.ssh/id_ed25519 diod@95.181.174.188 "deploy latest"
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
+
+# Validate source changes without triggering the manual production build.
+validate_site_and_docs:
+  stage: build
+  image: node:22
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  script:
+    - npm ci
+    - npm run build
