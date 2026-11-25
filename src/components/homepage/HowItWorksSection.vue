@@ -3,8 +3,8 @@
     <div class="container">
       <AppSectionIntro
         badge="How It Works"
-        title="Up and Running in Minutes"
-        sub="Getting started with SynApp is straightforward. No complex integration. No developer required."
+        title="Get Started with Guided Setup"
+        sub="Setup time depends on your deployment and identity integrations. We agree the scope during your demo."
         center
         id="how-heading"
       />
@@ -28,12 +28,12 @@ import AppSectionIntro from '@/components/ui/AppSectionIntro.vue'
 const steps = [
   {
     title: 'Connect SynApp',
-    description: 'Link SynApp to your Telegram account using our guided onboarding. Takes less than 10 minutes.',
+    description: 'Connect your Telegram bot to SynApp with guided setup for your hosted or on-premise deployment.',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
   },
   {
-      title: 'Import Chats & Users',
-      description: 'Add the SynApp bot to your chats and groups to instantly pull all chats, groups, and user data into a unified directory.',
+      title: 'Connect Chats & Discover Users',
+      description: 'Add your bot as an administrator in the chats you manage. SynApp discovers users through supported Telegram updates, provisioning and manual entry; it does not instantly import every existing member.',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 17 12 21 16 17"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"/></svg>`,
   },
   {

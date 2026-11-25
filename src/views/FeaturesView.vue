@@ -62,7 +62,7 @@
                 <div class="roadmap-note reveal">
                     <div class="roadmap-note__inner">
                         <p class="roadmap-note__text">
-                            SynApp is actively developed. The guides describe the current application. Custom analytics and additional integrations require a separate scope discussion. <RouterLink to="/contact/">Reach out</RouterLink> if you have a specific requirement.
+                            The public API and MCP server are available today. CRM integration (HubSpot / Salesforce), analytics, AI insights and webhooks are on the roadmap and are not included in the current product. <RouterLink to="/contact/">Reach out</RouterLink> if you have a specific requirement.
                         </p>
                     </div>
                 </div>

@@ -1,22 +1,8 @@
 <template>
   <div class="contact-form-card glass">
-    <!-- Success state -->
-    <Transition name="fade">
-      <div v-if="submitted" class="form-success" role="alert" aria-live="polite">
-        <div class="form-success__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-            <polyline points="22 4 12 14.01 9 11.01"/>
-          </svg>
-        </div>
-        <h3 class="form-success__title">{{ t('contact.success_title') }}</h3>
-        <p class="form-success__sub">{{ t('contact.success_sub') }}</p>
-      </div>
-    </Transition>
-
-    <!-- Form state -->
-    <Transition name="fade">
-      <div v-if="!submitted" class="form-wrapper">
+    <div class="form-wrapper">
+        <p v-if="submissionNotice" class="form-notice" role="status">{{ submissionNotice }}</p>
+        <p v-if="contactEmail" class="form-notice">You can also email <a :href="`mailto:${contactEmail}`">{{ contactEmail }}</a>.</p>
         <h2 class="form-title">{{ t('contact.form_title') }}</h2>
 
         <form @submit.prevent="handleSubmit" novalidate aria-label="Contact form">
@@ -102,6 +88,16 @@
             />
           </div>
 
+          <div class="form-group">
+            <label for="contact-deployment" class="form-label">Deployment preference (optional)</label>
+            <select id="contact-deployment" v-model="form.deployment" class="form-input">
+              <option value="">Select a preference</option>
+              <option>Hosted</option>
+              <option>On-premise</option>
+              <option>Not sure</option>
+            </select>
+          </div>
+
           <div class="form-group" :class="{ 'form-group--error': errors.message }">
             <label for="contact-message" class="form-label">{{ t('contact.field_message') }} <span aria-hidden="true" class="required">*</span></label>
             <textarea
@@ -121,18 +117,17 @@
           <button
             type="submit"
             class="form-submit"
-            :disabled="loading"
+            :disabled="loading || attempted"
             :aria-busy="loading"
           >
             <svg v-if="loading" class="form-spinner" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" opacity="0.2"/>
               <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
             </svg>
-            <span>{{ loading ? 'Sending…' : t('contact.submit') }}</span>
+            <span>{{ loading ? 'Sending…' : attempted ? 'Request sent — delivery unconfirmed' : t('contact.submit') }}</span>
           </button>
         </form>
       </div>
-    </Transition>
   </div>
 </template>
 
@@ -142,6 +137,8 @@ import { useI18n } from 'vue-i18n'
 import { submitContactForm, validateContactForm } from '@/services/contactForm.service'
 
 const { t } = useI18n()
+const configuredEmail = (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() || 'anthonyt@astgroupllc.com'
+const contactEmail = /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(configuredEmail) ? configuredEmail : ''
 
 const form = reactive({
   name: '',
@@ -149,6 +146,7 @@ const form = reactive({
   company: '',
   role: '',
   teamSize: '',
+  deployment: '',
   message: '',
   _hp: '',
 })
@@ -156,7 +154,8 @@ const form = reactive({
 const errors = reactive<Record<string, string>>({})
 const touched = reactive<Record<string, boolean>>({})
 const loading = ref(false)
-const submitted = ref(false)
+const attempted = ref(false)
+const submissionNotice = ref('')
 const submitError = ref('')
 
 function touchField(field: string) {
@@ -181,6 +180,7 @@ async function handleSubmit() {
 
   // Validate all fields
   const validationErrors = validateContactForm(form)
+  Object.keys(errors).forEach((key) => delete errors[key])
   Object.keys(validationErrors).forEach((key) => {
     errors[key] = validationErrors[key]
   })
@@ -191,10 +191,11 @@ async function handleSubmit() {
   submitError.value = ''
 
   try {
-    await submitContactForm(form)
-    submitted.value = true
+    const result = await submitContactForm(form)
+    attempted.value = true
+    submissionNotice.value = result.message
   } catch (err) {
-    submitError.value = 'Something went wrong. Please try again or email us directly.'
+    submitError.value = err instanceof Error ? err.message : 'Delivery could not be confirmed. Your message has been kept.'
   } finally {
     loading.value = false
   }
@@ -346,46 +347,11 @@ async function handleSubmit() {
   to { transform: rotate(360deg); }
 }
 
-/* Success state */
-.form-success {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-4);
-  text-align: center;
-  padding: var(--space-10);
-}
-
-.form-success__icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: rgba(15, 165, 233, 0.1);
-  border: 1px solid rgba(15, 165, 233, 0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-accent-blue);
-}
-
-.form-success__icon svg {
-  width: 28px;
-  height: 28px;
-}
-
-.form-success__title {
-  font-size: var(--text-2xl);
-  font-weight: 700;
-  color: var(--color-white);
-  letter-spacing: -0.03em;
-}
-
-.form-success__sub {
-  font-size: var(--text-base);
-  color: var(--color-text-muted);
+.form-notice {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-5);
 }
 
 /* Transitions */

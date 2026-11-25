@@ -10,7 +10,7 @@ The contact form on the site posts to a Google Apps Script web app, which writes
 
 1. Open the Google Sheet that collects submissions (or create one named "SynApp Contact Form Submissions").
 2. Put these headers in row 1:
-   `Timestamp | Name | Email | Company | Role | Team Size | Message | Page | Language`
+   `Timestamp | Name | Email | Company | Role | Team Size | Message | Page | Language | Deployment preference`
 3. **Extensions → Apps Script**, replace the editor contents with `Code.gs`, save.
 4. **Deploy → New deployment** (first time) or **Deploy → Manage deployments → ✏️ → New version** (updates).
    - Type: **Web app**
@@ -23,6 +23,12 @@ Updating an existing deployment keeps the same URL, so step 6 is only needed for
 
 ## Notes
 
-- The browser sends the request with `mode: 'no-cors'`, so the frontend cannot read the script's reply. A submission counts as sent when the request itself succeeds; check the sheet to confirm rows arrive.
+- The browser sends the request with `mode: 'no-cors'`, so the frontend cannot read the script's reply. A completed request is shown as delivery unconfirmed, never as receipt. The form retains its contents and prevents an immediate duplicate submission. Check the sheet to confirm rows arrive.
 - The previously deployed script (from the old static site) expects the fields `phone`, `plan`, `subject` and rejects the current form. Redeploy it with this `Code.gs` before relying on it.
 - To get an email per submission, uncomment the `MailApp.sendEmail` block in `Code.gs`, set the recipient, and redeploy a new version.
+
+## Rollout for deployment preference
+
+Append `Deployment preference` as column J; existing columns A–I keep their positions. Redeploy `Code.gs` as a new version before publishing the frontend. Test with a controlled submission and confirm the row in the sheet. Local mocked tests cannot verify the deployed script or sheet permissions.
+
+The form offers `anthonyt@astgroupllc.com` as the owner-approved email fallback. Override the public address with build-time `VITE_CONTACT_EMAIL` if needed.

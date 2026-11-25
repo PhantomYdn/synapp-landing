@@ -37,7 +37,7 @@
 
                 <div class="hero__trust reveal reveal--delay-4">
                     <span class="trust-dot" aria-hidden="true"></span>
-                    <span class="trust-text">Enterprise-ready · No free tier · Book a demo to get started</span>
+                    <span class="trust-text">Enterprise-ready · 30-day paid pilot · Book a demo to get started</span>
                 </div>
             </div>
 

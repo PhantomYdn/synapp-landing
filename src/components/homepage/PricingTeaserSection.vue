@@ -3,24 +3,18 @@
         <div class="container">
             <AppSectionIntro
                 badge="Pricing"
-                title="Transparent Pricing, No Surprises"
-                sub="Plans built for every stage of growth. No free tier — but a clear path from entry to enterprise."
+                title="Start with an Enterprise Pilot"
+                sub="A 30-day paid pilot, followed by a contract tailored to your team."
                 center
                 id="pricing-teaser-heading"
             />
 
             <div class="teaser-strip">
-                <div
-                    v-for="(plan, i) in pricingPlans"
-                    :key="plan.id"
-                    class="teaser-plan reveal"
-                    :class="[`reveal--delay-${i + 1}`, { 'teaser-plan--highlight': plan.highlighted }]"
-                >
-                    <span class="teaser-plan__name">{{ plan.name }}</span>
-                    <span class="teaser-plan__price">{{ plan.price ?? 'Custom' }}</span>
-                    <span class="teaser-plan__note">
-            {{ plan.priceNote }}<template v-if="plan.badge"> · {{ plan.badge }}</template>
-          </span>
+                <div class="teaser-plan teaser-plan--highlight">
+                    <span class="teaser-plan__name">Enterprise</span>
+                    <span class="teaser-plan__price">{{ enterpriseOffer.price }}</span>
+                    <span class="teaser-plan__note">{{ enterpriseOffer.pilot }}</span>
+                    <span class="teaser-plan__note">{{ enterpriseOffer.deployment }}</span>
                 </div>
             </div>
 
@@ -42,7 +36,7 @@
 
 <script setup lang="ts">
 import AppSectionIntro from '@/components/ui/AppSectionIntro.vue'
-import {pricingPlans} from '@/data/pricing'
+import {enterpriseOffer} from '@/data/pricing'
 </script>
 
 <style scoped>
@@ -52,14 +46,14 @@ import {pricingPlans} from '@/data/pricing'
 
 .teaser-strip {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     gap: var(--space-3);
     margin-bottom: var(--space-10);
 }
 
 @media (min-width: 1024px) {
     .teaser-strip {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: 1fr;
     }
 }
 

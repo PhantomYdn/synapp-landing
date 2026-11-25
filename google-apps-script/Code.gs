@@ -7,7 +7,7 @@
  * current form fields.
  *
  * Expected header row (row 1) of the sheet:
- *   Timestamp | Name | Email | Company | Role | Team Size | Message | Page | Language
+ *   Timestamp | Name | Email | Company | Role | Team Size | Message | Page | Language | Deployment preference
  */
 
 var REQUIRED_FIELDS = ['name', 'email', 'company', 'message'];
@@ -34,6 +34,7 @@ function doPost(e) {
       sanitize_(data.message),
       sanitize_(data.page),
       sanitize_(data.language),
+      sanitize_(data.deployment),
     ]);
 
     // Optional: email notification. Uncomment and set the recipient.
