@@ -30,5 +30,3 @@ Updating an existing deployment keeps the same URL, so step 6 is only needed for
 ## Rollout for deployment preference
 
 Append `Deployment preference` as column J; existing columns A–I keep their positions. Redeploy `Code.gs` as a new version before publishing the frontend. Test with a controlled submission and confirm the row in the sheet. Local mocked tests cannot verify the deployed script or sheet permissions.
-
-The form offers `anthonyt@astgroupllc.com` as the owner-approved email fallback. Override the public address with build-time `VITE_CONTACT_EMAIL` if needed.
