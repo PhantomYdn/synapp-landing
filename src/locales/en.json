@@ -15,13 +15,13 @@
     "docs": "Docs",
     "contact": "Contact",
     "privacy": "Privacy Policy",
-    "copyright": "© {year} SynApp. All rights reserved."
+    "copyright": "\u00a9 {year} SynApp. All rights reserved."
   },
   "home": {
     "hero": {
       "badge": "Telegram Management Platform",
       "headline": "Control Every Chat. Every User. At Scale.",
-      "sub": "SynApp gives operations teams a unified dashboard to manage Telegram chats, users, permissions, and automation — without the manual overhead.",
+      "sub": "SynApp gives operations teams a unified dashboard to manage Telegram chats, users, permissions, and automation \u2014 without the manual overhead.",
       "cta_primary": "Book a Demo",
       "cta_secondary": "See Features"
     }
@@ -41,7 +41,7 @@
     "success_title": "Message received.",
     "success_sub": "We'll get back to you within one business day.",
     "trust_title": "What to Expect",
-    "trust_1": "Personal response from our team — not a bot.",
+    "trust_1": "Personal response from our team \u2014 not a bot.",
     "trust_2": "A tailored demo based on your actual use case.",
     "trust_3": "No pressure. Just a clear look at what SynApp can do."
   },
@@ -52,12 +52,8 @@
   },
   "pricing": {
     "hero_badge": "Pricing",
-    "hero_title": "Simple, Transparent Pricing",
-    "hero_sub": "Pick the plan that fits your scale. Every plan includes the core platform. No hidden fees.",
-    "billed_monthly": "All prices billed monthly. Annual billing available — contact us for details.",
-    "enterprise_title": "Need a custom setup?",
-    "enterprise_sub": "Discuss custom deployment, integration scope, compliance requirements, and dedicated support. Let's talk.",
-    "enterprise_cta": "Contact Sales"
+    "hero_title": "Enterprise, Built Around Your Team",
+    "hero_sub": "Start with a 30-day paid pilot, then move to a contract."
   },
   "privacy": {
     "title": "Privacy Policy",
