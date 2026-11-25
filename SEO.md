@@ -70,10 +70,7 @@ production sitemap is generated during the build.
 - Check mobile PageSpeed Insights and Search Console Core Web Vitals after
   deployment. No performance score or ranking improvement is assumed here.
 
-`nginx.conf` covers an alternative self-hosted deployment: it serves real pages,
-returns 404 for missing paths, compresses text responses, and caches hashed
-assets for a year while revalidating HTML. It does not control GitHub Pages or
-its response headers. TLS and hostname redirects belong at the hosting edge.
+GitHub Pages serves the generated static site. Hosting headers, TLS and hostname redirects are managed by GitHub Pages and the domain configuration.
 
 References: [Google JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics),
 [Google sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap),
