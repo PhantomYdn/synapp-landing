@@ -35,10 +35,32 @@ Commercial prices are maintained separately from product capability claims; cust
 
 ## Release and publication
 
-GitHub main through `d600ed44157f5f94ba905bf02a00f344ea765c36` was imported while retaining GitLab's
-CI and Compose files. GitLab validates MRs and keeps its manual production-image build and dependent deployment.
-The GitHub copy still has a Pages workflow on `main`; no automatic GitLab-to-GitHub mirror is configured by this change.
-A GitLab MR does not itself update GitHub Pages. Confirm the intended delivery path before publishing.
+GitLab is the source of truth. After a merge to protected `main`, GitLab validates the site and runs
+`sync_github_pages`. It pushes the exact validated commit to
+[GitHub main](https://github.com/PhantomYdn/synapp-landing), triggering the existing
+[Pages workflow](.github/workflows/static.yml). GitHub rebuilds the site and deploys `dist/`, including the docs,
+to https://synapp.us/. A successful GitLab sync means the source was pushed; check the GitHub Pages workflow
+for deployment completion. Publish documentation only after the matching application version is released.
 
-Publish documentation only after the matching application version is released. For #357, merge the GitHub-sync MR
-first, then this documentation MR, then the companion SynApp documentation-removal MR after the new guides are available.
+### One-time setup before merging the delivery change
+
+1. Protect GitLab `main`. Add `GITHUB_PUSH_TOKEN` as a **protected, masked** CI/CD variable, with expansion disabled.
+   Use a GitHub fine-grained personal access token restricted to `PhantomYdn/synapp-landing`, with
+   **Contents: read and write** and **Workflows: read and write** (the mirrored tree includes workflow files).
+   The token owner must have push access to GitHub `main`; any branch rules must allow this integration.
+   Keep the token in CI settings only, set an expiry and rotate it there.
+2. In GitHub, keep Pages configured to use **GitHub Actions**, with Actions enabled and the custom domain `synapp.us`.
+   Use a personal access token rather than an Actions `GITHUB_TOKEN` so the push triggers the Pages workflow.
+3. If overriding the contact endpoint, set `VITE_GOOGLE_SCRIPT_URL` as a GitHub Actions repository variable.
+   Production builds happen on GitHub; local `.env` files and GitLab variables are not copied to that build.
+
+The sync job runs only on push pipelines for the protected default branch, after validation passes.
+MR pipelines validate without publishing. The job serializes publication and never force-pushes, deletes branches,
+or mirrors tags. If GitHub has new commits missing from GitLab, it fails with a reconciliation message; import
+those commits through a GitLab MR before retrying. A retry after a successful sync is a no-op. If an older pipeline
+tries to publish after a newer one, the ancestry check prevents it from rolling GitHub back.
+
+The retired container registry build, SSH deployment, Compose configuration and server-specific configuration
+have been removed. Remove obsolete registry/SSH CI variables from project settings when retiring those credentials.
+
+Verify locally with `npm run build` and `sh scripts/test-sync-github.sh`.
