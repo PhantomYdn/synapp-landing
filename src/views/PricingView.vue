@@ -16,17 +16,37 @@
         </div>
       </div>
     </section>
-    <section class="section" aria-label="Feature availability">
-      <div class="container availability-grid">
-        <div class="availability-panel">
-          <h2>Included today</h2>
-          <ul><li v-for="feature in includedFeatures" :key="feature">{{ feature }}</li></ul>
+    <section class="section availability-section" aria-labelledby="included-heading">
+      <div class="container">
+        <div class="availability-heading">
+          <span class="journey-eyebrow">One Enterprise offer. All the essentials.</span>
+          <h2 id="included-heading">Included today</h2>
+          <p>The tools to run your Telegram operations, organized around the way your team works.</p>
         </div>
-        <div class="availability-panel">
-          <h2>On the roadmap</h2>
-          <p>Planned capabilities, not included in the current product.</p>
-          <ul><li v-for="feature in roadmapFeatures" :key="feature">{{ feature }}</li></ul>
+        <div class="included-grid">
+          <article v-for="(group, index) in includedFeatureGroups" :key="group.label" class="capability-card">
+            <div class="capability-card__top">
+              <span class="capability-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path :d="group.icon" /></svg></span>
+              <span class="capability-card__index" aria-hidden="true">0{{ index + 1 }}</span>
+            </div>
+            <span class="capability-card__label">{{ group.label }}</span>
+            <h3>{{ group.title }}</h3>
+            <p class="capability-card__description">{{ group.description }}</p>
+            <ul class="capability-list" role="list">
+              <li v-for="feature in group.features" :key="feature"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l3 3 7-7" /></svg><span>{{ feature }}</span></li>
+            </ul>
+          </article>
         </div>
+        <aside class="roadmap-panel" aria-labelledby="roadmap-heading">
+          <div class="roadmap-panel__intro">
+            <span class="roadmap-badge">Looking ahead</span>
+            <h3 id="roadmap-heading">On the roadmap</h3>
+            <p>Planned capabilities, not included in the current product.</p>
+          </div>
+          <ul class="roadmap-list" role="list">
+            <li v-for="feature in roadmapFeatures" :key="feature"><span class="roadmap-dot" aria-hidden="true"></span>{{ feature }}</li>
+          </ul>
+        </aside>
       </div>
     </section>
     <section class="section" aria-labelledby="pilot-steps-heading">
@@ -64,7 +84,7 @@
 
 <script setup lang="ts">
 import PageHero from '@/components/ui/PageHero.vue'
-import { enterpriseOffer, includedFeatures, roadmapFeatures } from '@/data/pricing'
+import { enterpriseOffer, includedFeatureGroups, roadmapFeatures } from '@/data/pricing'
 import { usePageMeta } from '@/composables/usePageMeta'
 usePageMeta('pricing')
 </script>
@@ -78,10 +98,34 @@ h2 { color: var(--color-white); font-size: clamp(1.6rem, 4vw, 2.5rem); margin-bo
 .offer-button { padding: 0.875rem 1.5rem; border-radius: var(--radius-md); background: var(--color-accent-blue); color: white; font-weight: 600; }
 .offer-button--secondary { background: transparent; border: 1px solid var(--color-border-strong); }
 .offer-button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
-.availability-grid { display: grid; gap: var(--space-8); }
-.availability-panel { padding: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
-ul { padding-left: 1.25rem; list-style: disc; }
-li { margin-top: var(--space-3); }
+.availability-heading { max-width: 42rem; margin: 0 auto var(--space-10); text-align: center; }
+.availability-heading h2 { margin-bottom: var(--space-3); }
+.availability-heading p { color: var(--color-text-muted); line-height: 1.75; }
+.included-grid { display: grid; gap: var(--space-5); }
+.capability-card { --capability-accent: 56, 189, 248; display: flex; flex-direction: column; min-width: 0; padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid rgba(var(--capability-accent), .25); border-radius: var(--radius-xl); background: radial-gradient(ellipse at 100% 0, rgba(var(--capability-accent), .12), transparent 65%), #101727; transition: border-color 200ms ease, transform 200ms ease; }
+.capability-card:nth-child(2) { --capability-accent: 167, 139, 250; }
+.capability-card:nth-child(3) { --capability-accent: 45, 212, 191; }
+.capability-card:nth-child(4) { --capability-accent: 244, 114, 182; }
+.capability-card:hover { transform: translateY(-3px); border-color: rgba(var(--capability-accent), .55); }
+.capability-card__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6); }
+.capability-card__icon { display: grid; place-items: center; width: 54px; height: 54px; color: rgb(var(--capability-accent)); border: 1px solid rgba(var(--capability-accent), .35); border-radius: 16px; background: rgba(var(--capability-accent), .1); }
+.capability-card__icon svg { width: 25px; height: 25px; }
+.capability-card__index { color: rgba(var(--capability-accent), .5); font-size: 2rem; font-weight: 700; letter-spacing: -.05em; }
+.capability-card__label { font-size: var(--text-xs); font-weight: 600; color: rgb(var(--capability-accent)); margin-bottom: var(--space-3); }
+.capability-card h3 { font-size: clamp(1.35rem, 2.5vw, 1.7rem); letter-spacing: -.03em; line-height: 1.3; }
+.capability-card__description { color: var(--color-text-muted); line-height: 1.7; margin-bottom: var(--space-6); }
+.capability-list { margin-top: auto; padding: var(--space-5) 0 0; border-top: 1px solid var(--color-border); list-style: none; display: grid; gap: var(--space-3); }
+.capability-list li { display: flex; align-items: baseline; gap: .65rem; color: var(--color-white); font-size: var(--text-sm); line-height: 1.65; }
+.capability-list svg { width: 16px; height: 16px; flex-shrink: 0; color: rgb(var(--capability-accent)); align-self: flex-start; margin-top: .3rem; }
+.roadmap-panel { margin-top: var(--space-8); border: 1px dashed var(--color-border-strong); border-radius: var(--radius-xl); padding: clamp(1.5rem, 3vw, 2rem); display: grid; gap: var(--space-6); background: rgba(16, 23, 43, .45); }
+.roadmap-badge { display: inline-block; font-size: var(--text-xs); color: var(--color-text-muted); border: 1px solid var(--color-border-strong); border-radius: 999px; padding: .3rem .65rem; margin-bottom: var(--space-4); }
+.roadmap-panel h3 { font-size: var(--text-xl); }
+.roadmap-panel p { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.7; max-width: 34ch; }
+.roadmap-list { list-style: none; padding: 0; display: grid; gap: var(--space-3); align-content: center; }
+.roadmap-list li { display: flex; align-items: center; gap: .65rem; padding: .8rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text-muted); font-size: var(--text-sm); }
+.roadmap-dot { width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; flex-shrink: 0; }
+@media (min-width: 768px) { .included-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .roadmap-panel { grid-template-columns: 1fr 1.5fr; } .roadmap-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .capability-card { transition: none; } .capability-card:hover { transform: none; } }
 .journey-intro { text-align: center; max-width: 42rem; margin: 0 auto var(--space-10); }
 .journey-eyebrow { display: block; color: var(--color-accent-blue); font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-4); }
 .journey-intro h2 { margin-bottom: var(--space-3); }
@@ -98,7 +142,6 @@ li { margin-top: var(--space-3); }
 .journey-cta { display: flex; justify-content: center; margin-top: var(--space-8); text-align: center; }
 h3 { color: var(--color-white); margin-bottom: var(--space-3); }
 @media (min-width: 768px) {
-  .availability-grid { grid-template-columns: 1fr 1fr; }
   .pilot-steps { grid-template-columns: repeat(3, 1fr); }
 }
 </style>
