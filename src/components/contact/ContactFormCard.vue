@@ -2,7 +2,6 @@
   <div class="contact-form-card glass">
     <div class="form-wrapper">
         <p v-if="submissionNotice" class="form-notice" role="status">{{ submissionNotice }}</p>
-        <p v-if="contactEmail" class="form-notice">You can also email <a :href="`mailto:${contactEmail}`">{{ contactEmail }}</a>.</p>
         <h2 class="form-title">{{ t('contact.form_title') }}</h2>
 
         <form @submit.prevent="handleSubmit" novalidate aria-label="Contact form">
@@ -137,8 +136,6 @@ import { useI18n } from 'vue-i18n'
 import { submitContactForm, validateContactForm } from '@/services/contactForm.service'
 
 const { t } = useI18n()
-const configuredEmail = (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() || 'anthonyt@astgroupllc.com'
-const contactEmail = /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(configuredEmail) ? configuredEmail : ''
 
 const form = reactive({
   name: '',
