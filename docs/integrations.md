@@ -58,6 +58,39 @@ according to its token permissions. Start with `synapp_info` to check the connec
 OAuth-only connectors are not supported by this release. Follow your client's instructions for entering a server URL
 and bearer header; keep the secret in its credential configuration rather than a shared conversation.
 
+### Claude Code
+
+Register the server with the HTTP transport, replacing the example address and token:
+
+```bash
+claude mcp add --transport http synapp https://your-synapp.example/mcp --header "Authorization: Bearer synapp_..."
+```
+
+### Clients using a local stdio bridge
+
+For clients configured through `mcpServers`, a local `mcp-remote` bridge can connect to the HTTP server.
+This requires Node.js and npm on the client computer. Add this entry to your client's MCP configuration:
+
+```json
+{
+  "mcpServers": {
+    "synapp": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://your-synapp.example/mcp", "--header", "Authorization:${SYNAPP_AUTH}"],
+      "env": { "SYNAPP_AUTH": "Bearer synapp_..." }
+    }
+  }
+}
+```
+
+Replace the example address and token. Protect this configuration as a credential file and do not commit it.
+The bridge is a third-party client dependency; follow your organization's installation policy.
+
+### Check a connection
+
+With MCP Inspector (`npx @modelcontextprotocol/inspector`), choose **Streamable HTTP**, enter your
+server URL and add the `Authorization` header. Connect and call `synapp_info`.
+
 Ask the assistant to find members, preview a rule's affected chats or prepare a broadcast. Review the target list
 before approving changes. `send_message_to_yourself` tests a broadcast with the token owner first.
 Use [the AI-assisted walkthrough](./use_cases.md#_11-running-the-console-from-an-ai-assistant) for an example.

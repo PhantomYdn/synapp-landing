@@ -92,16 +92,6 @@ Telegram on a phone it sits at the bottom of the sidebar instead), or the
 
 ---
 
-### My sessions
-
-Open **My sessions** from your account menu or member portal to inspect your browser sessions.
-Revoke a session you no longer use, or revoke other sessions while keeping this one.
-Sessions have a fixed lifetime (14 days by default); continued use does not extend it.
-Session revocation and changes to administrator rights can take up to 60 seconds to apply across servers.
-After expiry or revocation, sign in again. Last-used times are approximate.
-
----
-
 ## The interface at a glance
 
 The admin console has three parts:
@@ -742,9 +732,9 @@ Integration tokens let scripts and bearer-compatible clients call SynApp without
 Open **My sessions** from the account menu or the member portal header. Review browser/device label, created and expiry dates, approximate last
 use and the **This session** marker. Sign out one browser or **Sign out other sessions** while keeping your current
 browser. Signing out your current session takes you to login. Remote revocation takes at most 60 seconds.
-Browser sessions expire after 14 days by default; administrators can configure the lifetime.
+Browser sessions expire after 14 days by default; administrators can configure the lifetime. Continued use does not extend it.
 
-My sessions opens in a popup so you can manage signed-in browsers without leaving your current page. In Integration tokens, Delete removes a revoked token permanently; Clear revoked removes all revoked integration tokens you can manage. Audit history is retained. New tokens include a link to the documentation.
+My sessions opens in a popup so you can manage signed-in browsers without leaving your current page.
 
 ## Working with tables (shared features)
 
