@@ -1,6 +1,5 @@
 stages:
   - validate
-  - publish
 
 validate_site_and_docs:
   stage: validate
@@ -11,18 +10,3 @@ validate_site_and_docs:
   script:
     - npm ci
     - npm run build
-    - sh scripts/test-sync-github.sh
-
-sync_github_pages:
-  stage: publish
-  image: alpine:3.22
-  needs: ["validate_site_and_docs"]
-  resource_group: github-pages-sync
-  variables:
-    GIT_DEPTH: "0"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "push"'
-  before_script:
-    - apk add --no-cache git
-  script:
-    - sh scripts/sync-github.sh
