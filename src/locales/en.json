@@ -38,8 +38,6 @@
     "field_team_size": "Number of Telegram Chats / Team Size (optional)",
     "field_message": "Message",
     "submit": "Send Message",
-    "success_title": "Message received.",
-    "success_sub": "We'll get back to you within one business day.",
     "trust_title": "What to Expect",
     "trust_1": "Personal response from our team \u2014 not a bot.",
     "trust_2": "A tailored demo based on your actual use case.",

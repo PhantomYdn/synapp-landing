@@ -10,7 +10,7 @@ export const homepageFaqs: FaqItem[] = [
   },
   {
     question: 'How does SynApp connect to Telegram?',
-    answer: 'SynApp connects via the Telegram Bot API. Setup is guided and typically takes under 30 minutes. Once connected, your chats and users can be imported seamlessly.',
+    answer: 'SynApp connects via the Telegram Bot API. Setup time depends on your deployment and identity integrations. Add your bot to the chats you manage; users are discovered through supported Telegram updates, provisioning and manual entry.',
   },
   {
     question: 'Does SynApp replace Telegram?',
@@ -30,6 +30,6 @@ export const homepageFaqs: FaqItem[] = [
   },
   {
     question: 'Can I try SynApp before buying?',
-    answer: 'Yes. We offer personalized demos for teams that want to see SynApp in action before committing. Book a demo through the contact page and our team will set up a session for you.',
+    answer: 'Yes. Start with a personalized demo, then a 30-day paid pilot from $500. Contact our team to agree the pilot scope.',
   },
 ]

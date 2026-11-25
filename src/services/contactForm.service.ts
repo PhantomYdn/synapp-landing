@@ -14,13 +14,14 @@ export interface ContactFormPayload {
   company: string
   role?: string
   teamSize?: string
+  deployment?: string
   message: string
   // Honeypot field — should be empty on legitimate submissions
   _hp?: string
 }
 
 export interface ContactFormResult {
-  success: boolean
+  status: 'unconfirmed' | 'ignored'
   message: string
 }
 
@@ -42,8 +43,7 @@ const REQUEST_TIMEOUT_MS = 15_000
  * answer through a redirect that does not carry CORS headers, so the browser
  * would otherwise block the response. The trade-off (same as in the legacy
  * site) is that the response is opaque: we cannot read the script's JSON
- * reply, so the submission is treated as successful whenever the request
- * itself goes through. Network failures and timeouts are thrown so the form
+ * reply, so a completed request is reported as unconfirmed, never as received. Network failures and timeouts are thrown so the form
  * can show its error state.
  */
 export async function submitContactForm(
@@ -52,7 +52,7 @@ export async function submitContactForm(
   // Honeypot check — reject if bot filled hidden field
   if (payload._hp && payload._hp.trim().length > 0) {
     // Silently succeed from the bot's perspective
-    return { success: true, message: 'Thank you.' }
+    return { status: 'ignored', message: 'Thank you.' }
   }
 
   const { _hp, ...fields } = payload
@@ -63,6 +63,7 @@ export async function submitContactForm(
     company: fields.company.trim(),
     role: fields.role?.trim() ?? '',
     teamSize: fields.teamSize?.trim() ?? '',
+    deployment: fields.deployment?.trim() ?? '',
     message: fields.message.trim(),
     // Extra context for the sheet; harmless if the script ignores it.
     page: typeof window !== 'undefined' ? window.location.href : '',
@@ -93,8 +94,8 @@ export async function submitContactForm(
   }
 
   return {
-    success: true,
-    message: "Your message has been received. We'll get back to you within one business day.",
+    status: 'unconfirmed',
+    message: "Your request was sent, but delivery could not be confirmed. Your message is still available below.",
   }
 }
 
@@ -119,6 +120,10 @@ export function validateContactForm(payload: ContactFormPayload): Record<string,
     errors.message = 'Please enter a message.'
   } else if (payload.message.trim().length < 10) {
     errors.message = 'Message is too short.'
+  }
+
+  if (payload.deployment && !['Hosted', 'On-premise', 'Not sure'].includes(payload.deployment)) {
+    errors.deployment = 'Please select a deployment preference from the list.'
   }
 
   return errors
