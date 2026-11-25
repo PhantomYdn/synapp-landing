@@ -33,7 +33,7 @@ build-image:
 deploy_production:
   stage: deploy
   image: alpine:latest
-  needs: ["build-image"]
+  needs: ["build-image", "validate_site_and_docs"]
   before_script:
     - apk add --no-cache openssh-client
     - mkdir -p ~/.ssh
@@ -44,7 +44,7 @@ deploy_production:
   script:
     - ssh -p 2222 -i ~/.ssh/id_ed25519 diod@95.181.174.188 "deploy latest"
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
 
 # Validate source changes without triggering the manual production build.
 validate_site_and_docs:
