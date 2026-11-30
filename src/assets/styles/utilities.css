@@ -15,11 +15,11 @@
 }
 
 .section {
-  padding-block: clamp(4rem, 10vw, 8rem);
+  padding-block: var(--section-space);
 }
 
 .section--sm {
-  padding-block: clamp(2.5rem, 6vw, 5rem);
+  padding-block: var(--section-space-sm);
 }
 
 /* Flex/grid utilities */

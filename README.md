@@ -19,6 +19,15 @@ npm run build
 generates the sitemap, and validates metadata, assets and documentation links.
 Output is `dist/`, with user guides in `dist/docs/`.
 
+### Section spacing
+
+Marketing pages share responsive section padding from `src/assets/styles/tokens.css`:
+`--section-space` (2–4rem per edge), `--section-space-sm` (1.5–3rem for page-hero
+transitions and feature groups), and `--section-space-lg` (2.5–4.5rem for final
+calls to action and contact-page bottom spacing). Adjacent sections contribute both
+edges to the visible gap. Keep header clearance and spacing inside cards independent
+of these tokens.
+
 ## Documentation ownership
 
 - `docs/`: current user workflows, including administration through the console.
