@@ -100,7 +100,7 @@ const socialLinks = [
 .hero {
     position: relative;
     padding-top: clamp(6rem, 16vw, 11rem);
-    padding-bottom: clamp(4rem, 10vw, 8rem);
+    padding-bottom: var(--section-space);
     overflow: hidden;
 }
 

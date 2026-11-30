@@ -33,7 +33,7 @@
 <style scoped>
 .final-cta {
   position: relative;
-  padding-block: clamp(5rem, 12vw, 9rem);
+  padding-block: var(--section-space-lg);
   overflow: hidden;
   border-top: 1px solid var(--color-border);
 }

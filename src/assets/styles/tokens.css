@@ -42,6 +42,11 @@
   --space-24: 6rem;
   --space-32: 8rem;
 
+  /* Responsive padding per section edge; adjacent sections add both edges. */
+  --section-space: clamp(2rem, 5vw, 4rem);
+  --section-space-sm: clamp(1.5rem, 3.5vw, 3rem);
+  --section-space-lg: clamp(2.5rem, 6vw, 4.5rem);
+
   /* Border radius */
   --radius-sm: 6px;
   --radius-md: 10px;

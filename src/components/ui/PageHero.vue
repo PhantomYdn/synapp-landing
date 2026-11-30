@@ -29,7 +29,7 @@ withDefaults(
 .page-hero {
   position: relative;
   padding-top: clamp(6rem, 15vw, 10rem);
-  padding-bottom: clamp(3rem, 8vw, 6rem);
+  padding-bottom: var(--section-space-sm);
   overflow: hidden;
   text-align: center;
 }

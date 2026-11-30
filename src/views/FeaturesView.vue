@@ -97,7 +97,7 @@ useRevealOnScroll()
 <style scoped>
 .features-main { padding-top: 0; }
 .features-main .feature-group:first-of-type { padding-top: 0; }
-.feature-group { --feature-accent: 56, 189, 248; padding-block: clamp(3rem, 7vw, 6rem); scroll-margin-top: 6rem; }
+.feature-group { --feature-accent: 56, 189, 248; padding-block: var(--section-space-sm); scroll-margin-top: 6rem; }
 .feature-group:nth-child(3n + 2) { --feature-accent: 167, 139, 250; }
 .feature-group:nth-child(3n) { --feature-accent: 45, 212, 191; }
 .feature-group__header { margin-bottom: var(--space-8); max-width: 48rem; }
