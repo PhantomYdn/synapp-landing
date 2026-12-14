@@ -32,7 +32,19 @@
 
             <div class="hero__media reveal reveal--delay-2">
                 <div class="hero-video">
-                    <iframe loading="lazy" class="hero-video__frame" src="https://www.youtube-nocookie.com/embed/ZgkF4rOarx0"
+                    <button v-if="!playing" type="button" class="demo-cover"
+                        aria-label="Play SynApp product demo on YouTube" @click="playing = true">
+                        <img class="demo-cover__logo" src="/full_white.svg" alt="" />
+                        <span class="demo-cover__play">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M6 4a1 1 0 0 1 1.5-.86l13 8a1 1 0 0 1 0 1.72l-13 8A1 1 0 0 1 6 20z" />
+                            </svg>
+                            Watch demo
+                        </span>
+                        <img class="demo-cover__screen" src="/images/the-solution.webp" alt="" />
+                    </button>
+                    <iframe v-else class="hero-video__frame"
+                        src="https://www.youtube-nocookie.com/embed/ZgkF4rOarx0?autoplay=1&amp;playsinline=1"
                         title="SynApp product demo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
                 </div>
                 <div class="hero-social" role="group" aria-label="SynApp on social media">
@@ -56,9 +68,12 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
+
+const playing = ref(false)
 
 const socialLinks = [
     {
@@ -272,6 +287,46 @@ const socialLinks = [
     border-radius: var(--radius-lg);
     background: #000;
     box-shadow: 0 12px 36px rgba(0,0,0,.18);
+}
+.demo-cover {
+    position: absolute;
+    inset: 0;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 6%;
+    background:
+        radial-gradient(ellipse at 70% 0%, #753269, transparent 62%),
+        radial-gradient(ellipse at 0% 100%, #104b70, transparent 68%),
+        #0c1428;
+}
+.demo-cover:focus-visible { outline-offset: -4px; }
+.demo-cover__logo { width: 34cqw; }
+.demo-cover__play {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.4cqw;
+    margin-top: 5cqw;
+    padding: 2cqw 3.2cqw;
+    border-radius: 999px;
+    background: white;
+    color: var(--color-bg);
+    font-size: clamp(12px, 3.1cqw, 18px);
+    font-weight: 650;
+    transition: background-color .2s ease;
+}
+.demo-cover__play svg { width: 1.1em; }
+.demo-cover:hover .demo-cover__play { background: var(--color-action-hover); }
+.demo-cover__screen {
+    position: absolute;
+    top: 10%;
+    left: 47%;
+    width: 74cqw;
+    border: 1px solid #ffffff36;
+    border-radius: 2cqw;
+    box-shadow: 0 2cqw 7cqw #03091980;
 }
 .hero-video__frame {
     position: absolute;
