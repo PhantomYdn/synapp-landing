@@ -1,12 +1,14 @@
 <template>
-  <section class="section container" style="padding-top: 10rem; min-height: 60vh">
-    <h1>Page not found</h1>
-    <p>This page does not exist or has moved.</p>
-    <p><RouterLink to="/">Go to the homepage</RouterLink> or <a href="/docs/">open the documentation</a>.</p>
-  </section>
+  <PageHero badge="404" title="Page not found" sub="This page does not exist or has moved.">
+    <template #actions>
+      <RouterLink class="page-action" to="/">Go to homepage</RouterLink>
+      <a class="page-action" href="/docs/">Open documentation</a>
+    </template>
+  </PageHero>
 </template>
 
 <script setup lang="ts">
+import PageHero from '@/components/ui/PageHero.vue'
 import { usePageMeta } from '@/composables/usePageMeta'
 usePageMeta('notFound')
 </script>

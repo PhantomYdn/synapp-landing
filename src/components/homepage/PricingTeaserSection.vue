@@ -45,6 +45,8 @@ import {enterpriseOffer} from '@/data/pricing'
 }
 
 .teaser-strip {
+    max-width: 44rem;
+    margin-inline: auto;
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-3);

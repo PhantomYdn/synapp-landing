@@ -1,15 +1,8 @@
 <template>
     <section class="hero" aria-labelledby="hero-heading">
-        <!-- Background elements -->
-        <div class="hero__bg" aria-hidden="true">
-            <div class="hero__orb hero__orb--blue"></div>
-            <div class="hero__orb hero__orb--pink"></div>
-        </div>
-
         <div class="container hero__inner">
             <div class="hero__content">
                 <div class="pill hero__badge reveal">
-                    <span class="hero__badge-dot" aria-hidden="true"></span>
                     <span class="hero__badge-text">Telegram for operations teams</span>
                 </div>
 
@@ -87,41 +80,9 @@ const socialLinks = [
 .hero {
     position: relative;
     padding-top: clamp(6rem, 11vw, 9rem);
-    padding-bottom: var(--section-space);
+    padding-bottom: var(--section-space-lg);
+    border-bottom: 1px solid var(--color-border);
     overflow: hidden;
-}
-
-/* Background */
-.hero__bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-}
-
-
-.hero__orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(100px);
-}
-
-.hero__orb--blue {
-    width: 700px;
-    height: 700px;
-    top: -300px;
-    left: -100px;
-    background: rgba(15, 165, 233, 0.12);
-    animation: pulseGlow 6s ease-in-out infinite;
-}
-
-.hero__orb--pink {
-    width: 500px;
-    height: 500px;
-    top: -200px;
-    right: -80px;
-    background: rgba(236, 71, 153, 0.09);
-    animation: pulseGlow 8s ease-in-out infinite reverse;
 }
 
 /* Layout */
@@ -135,7 +96,7 @@ const socialLinks = [
 
 @media (min-width: 1024px) {
     .hero__inner {
-        grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+        grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
     }
 }
 
@@ -146,58 +107,10 @@ const socialLinks = [
 }
 
 /* Badge (corporate blue -> pink) */
-.hero__badge {
-    position: relative;
-    align-self: flex-start;
-    width: fit-content;
-    max-width: 100%;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    padding: 0.7rem 1.4rem;
-    border: 0;
-    border-radius: 999px;
-    font-family: var(--font-heading);
-    font-size: clamp(0.9rem, 1.3vw, 1.0625rem);
-    font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: 0.005em;
-    color: var(--color-white);
-    background: linear-gradient(90deg, rgba(15, 165, 233, 0.16), rgba(236, 71, 153, 0.11));
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow:
-        0 0 36px -10px rgba(15, 165, 233, 0.5),
-        0 0 36px -14px rgba(236, 71, 153, 0.4);
-}
-
-/* Gradient border */
-.hero__badge::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    background: linear-gradient(90deg, rgba(15, 165, 233, 0.85), rgba(236, 71, 153, 0.7));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
-}
-
-.hero__badge-dot {
-    width: 10px;
-    height: 10px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--color-accent-blue);
-    box-shadow: 0 0 12px rgba(15, 165, 233, 0.9);
-}
-
+.hero__badge { align-self: flex-start; }
 .hero__headline {
-    font-size: clamp(2.5rem, 4.65vw, 4rem);
-    letter-spacing: -0.03em;
+    font-size: clamp(2.1rem, 4.25vw, 3.55rem);
+    letter-spacing: -0.045em;
     line-height: 1.06;
     font-weight: 700;
     padding-right: 0.08em;
@@ -305,9 +218,9 @@ const socialLinks = [
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    padding: 0.8rem 1.4rem;
+    padding: .6rem 1rem;
     font-size: var(--text-base);
-    font-weight: 700;
+    font-weight: 550;
     color: #fff;
     text-decoration: none;
     border: 1px solid transparent;
@@ -327,37 +240,9 @@ const socialLinks = [
 }
 
 /* Brand-colored buttons with a matching glow */
-.hero-social__link--x {
-    background: #000;
-    border-color: rgba(255, 255, 255, 0.45);
-    box-shadow: 0 0 28px -4px rgba(255, 255, 255, 0.45), 0 0 64px -10px rgba(255, 255, 255, 0.25);
-}
-
-.hero-social__link--linkedin {
-    background: #0a66c2;
-    border-color: #3b8ee0;
-    box-shadow: 0 0 28px -4px rgba(10, 102, 194, 0.95), 0 0 64px -10px rgba(10, 102, 194, 0.65);
-}
-
-/* Normal hover animation */
-.hero-social .hero-social__link:hover {
-    transform: translateY(-2px);
-}
-
-.hero-social__link--x:hover {
-    box-shadow: 0 0 32px -6px rgba(255, 255, 255, 0.55), 0 0 72px -14px rgba(255, 255, 255, 0.35);
-}
-
-.hero-social__link--linkedin:hover {
-    box-shadow: 0 0 32px -6px rgba(10, 102, 194, 1), 0 0 72px -14px rgba(10, 102, 194, 0.75);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero-social .hero-social__link:hover {
-        transform: none;
-    }
-}
-
+.hero-social__link--x { background: #050912; border-color: var(--color-border-strong); }
+.hero-social__link--linkedin { background: #0a66c2; }
+.hero-social__link:hover { border-color: var(--color-action); }
 .hero-social { margin-top: var(--space-5); }
 @media (max-width: 480px) {
     .hero-social { gap: .6rem; }
@@ -383,12 +268,14 @@ const socialLinks = [
     .hero__content { gap: 16px; }
     .hero-btn { padding: .8rem 1rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-    .hero__orb { animation: none; }
-}
-
-@keyframes pulseGlow {
-    0%, 100% { opacity: 0.6; }
-    50% { opacity: 1; }
+@media (max-width: 370px) {
+    .hero__actions, .hero-social { gap: .5rem; }
+    .hero-btn, .hero-social__link {
+        padding: .7rem .55rem;
+        font-size: .79rem;
+        gap: .35rem;
+        min-height: 44px;
+    }
+    .hero-social__link svg { width: 16px; }
 }
 </style>

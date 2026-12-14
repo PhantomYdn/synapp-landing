@@ -1,21 +1,21 @@
 :root {
   /* Colors */
-  --color-bg: #080B17;
-  --color-surface: #10172B;
-  --color-surface-2: #141D35;
-  --color-accent-blue: #0FA5E9;
+  --color-bg: #0b1220;
+  --color-surface: #101a2b;
+  --color-surface-2: #17263b;
+  --color-accent-blue: #55c7fb;
   --color-action: #38bdf8;
   --color-action-hover: #7dd3fc;
-  --color-accent-pink: #EC4799;
+  --color-accent-pink: #fb8b9b;
   --color-white: #FFFFFF;
-  --color-text-muted: rgba(255, 255, 255, 0.72);
-  --color-text-faint: rgba(255, 255, 255, 0.42);
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-text-muted: #b6c4d6;
+  --color-text-faint: #93a6be;
+  --color-border: #25354a;
+  --color-border-strong: #3c5069;
 
   /* Typography */
-  --font-heading: 'General Sans', system-ui, sans-serif;
-  --font-body: 'Satoshi', system-ui, sans-serif;
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
 
   /* Type scale (fluid) */
   --text-xs: clamp(0.7rem, 0.65rem + 0.2vw, 0.75rem);
@@ -26,8 +26,8 @@
   --text-xl: clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem);
   --text-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
   --text-3xl: clamp(1.875rem, 1.4rem + 2vw, 2.625rem);
-  --text-4xl: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);
-  --text-5xl: clamp(2.75rem, 1.8rem + 4vw, 4.5rem);
+  --text-4xl: clamp(1.85rem, 1.4rem + 1.8vw, 2.65rem);
+  --text-5xl: clamp(2rem, 1.4rem + 2.9vw, 3.4rem);
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -51,9 +51,9 @@
 
   /* Border radius */
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
   --radius-full: 9999px;
 
   /* Transitions */
@@ -70,10 +70,10 @@
   --shadow-glow-pink: 0 0 40px rgba(236, 71, 153, 0.18);
 
   /* Glass */
-  --glass-bg: rgba(16, 23, 43, 0.58);
-  --glass-blur: blur(12px);
-  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.24);
+  --glass-bg: var(--color-surface);
+  --glass-blur: none;
+  --glass-border: 1px solid var(--color-border);
+  --glass-shadow: none;
 
   /* Container */
   --container-max: 1200px;

@@ -1,0 +1,43 @@
+:root {
+  --vp-c-brand-1: #036997;
+  --vp-c-brand-2: #075985;
+  --vp-c-brand-3: #036997;
+  --vp-c-brand-soft: #e4f4fd;
+  --vp-sidebar-width: 280px;
+}
+.dark {
+  --vp-c-bg: #0b1220;
+  --vp-c-bg-alt: #101a2b;
+  --vp-c-bg-soft: #17263b;
+  --vp-c-bg-elv: #17263b;
+  --vp-c-brand-1: #55c7fb;
+  --vp-c-brand-2: #7dd3fc;
+  --vp-c-brand-3: #036997;
+  --vp-c-brand-soft: #193047;
+  --vp-c-divider: #25354a;
+  --vp-c-text-1: #f7fafc;
+  --vp-c-text-2: #b6c4d6;
+  --vp-c-text-3: #93a6be;
+}
+.VPNavBarTitle .logo { height: 28px; }
+.VPSidebarItem .item { padding-inline: 8px; border-radius: 6px; }
+.VPSidebarItem.is-active > .item { background: var(--vp-c-brand-soft); }
+.vp-doc :is(h1,h2,h3) { letter-spacing: -.025em; text-wrap: balance; }
+.vp-doc p { max-width: 74ch; }
+
+.VPHomeHero .VPButton { border-radius: 7px; }
+.dark .VPHomeHero .VPButton.brand { color: #0b1220; background: #38bdf8; }
+.dark .VPHomeHero .VPButton.brand:hover { background: #7dd3fc; }
+@media (min-width: 1024px) {
+  .VPHomeHero .container { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; }
+  .VPHomeHero .container > .main { width: 100%; min-width: 0; order: 0; }
+  .VPHomeHero .name, .VPHomeHero .text { font-size: clamp(2.5rem, 4vw, 3.4rem); }
+  .VPHomeHero .container::after {
+    content: '';
+    order: 1; width: 100%;
+    aspect-ratio: 13 / 9;
+    background: url('../../../public/images/the-solution.png') center / contain no-repeat;
+    border-radius: 10px;
+    border: 1px solid var(--vp-c-divider);
+  }
+}

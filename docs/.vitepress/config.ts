@@ -11,7 +11,7 @@ export default defineConfig({
   base: '/docs/',
   outDir: '../dist/docs',
 
-  cleanUrls: false,
+  cleanUrls: false,  appearance: 'dark',
 
   transformHead({ pageData }) {
     if (pageData.relativePath === '404.md') return []
@@ -40,7 +40,7 @@ export default defineConfig({
   ],
 
   themeConfig: {
-    logo: '/full_white.svg',
+    logo: { light: '/full_black.svg', dark: '/full_white.svg' },    siteTitle: 'Docs',
 
     nav: [
       { text: 'User Guide', link: '/user_guide' },

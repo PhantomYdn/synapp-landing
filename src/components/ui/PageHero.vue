@@ -1,7 +1,5 @@
 <template>
   <section class="page-hero">
-    <div class="page-hero__orb page-hero__orb--blue glow-orb glow-orb--blue" aria-hidden="true"></div>
-    <div class="page-hero__orb page-hero__orb--pink glow-orb glow-orb--pink" aria-hidden="true"></div>
     <div class="container page-hero__inner">
       <div class="pill reveal" :class="{ 'pill--pink': badgeVariant === 'pink' }">{{ badge }}</div>
       <h1 class="page-hero__title reveal reveal--delay-1">{{ title }}</h1>
@@ -28,7 +26,7 @@ withDefaults(
 <style scoped>
 .page-hero {
   position: relative;
-  padding-top: clamp(6rem, 15vw, 10rem);
+  padding-top: clamp(6.25rem, 10vw, 8rem);
   padding-bottom: var(--section-space-sm);
   overflow: hidden;
   text-align: center;
@@ -40,14 +38,14 @@ withDefaults(
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-3);
 }
 
 .page-hero__title {
   font-size: var(--text-5xl);
   letter-spacing: -0.04em;
   line-height: 1.05;
-  max-width: 18ch;
+  max-width: 27ch;
 }
 
 .page-hero__sub {
@@ -65,27 +63,4 @@ withDefaults(
   margin-top: var(--space-2);
 }
 
-.page-hero__orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-  pointer-events: none;
-}
-
-.page-hero__orb--blue {
-  width: 600px;
-  height: 600px;
-  top: -200px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(15, 165, 233, 0.1);
-}
-
-.page-hero__orb--pink {
-  width: 400px;
-  height: 400px;
-  top: -100px;
-  right: 10%;
-  background: rgba(236, 71, 153, 0.07);
-}
 </style>

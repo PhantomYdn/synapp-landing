@@ -69,7 +69,7 @@ export const pageMetas: Record<string, PageMeta> = {
   privacy: {
     path: '/privacy-policy/',
     title: `Privacy Policy — ${BASE_TITLE}`,
-    description: 'SynApp privacy policy — how we collect, use, and protect your data.',
+    description: 'Contact SynApp about privacy and the handling of your data.',
     ogTitle: 'Privacy Policy — SynApp',
     ogDescription: 'SynApp privacy policy.',
     ogImage: BASE_OG_IMAGE,

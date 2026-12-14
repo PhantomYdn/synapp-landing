@@ -1,6 +1,6 @@
 <template>
   <Transition name="mobile-menu">
-    <div v-if="open" class="mobile-menu" :id="id" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div v-if="open" class="mobile-menu" :id="id" >
       <nav class="mobile-menu__nav" aria-label="Mobile navigation">
         <RouterLink to="/" class="mobile-nav-link" @click="emit('close')">Home</RouterLink>
         <RouterLink to="/features/" class="mobile-nav-link" @click="emit('close')">Features</RouterLink>
@@ -28,11 +28,10 @@ watch(() => props.open, (val) => {
 
 <style scoped>
 .mobile-menu {
-    --menu-alpha: 0.97;
-    padding: var(--space-6) var(--container-pad);
-    background: rgba(8, 11, 23, var(--menu-alpha));
-    backdrop-filter: blur(20px);
-    transition: --menu-alpha 220ms ease;
+    max-height: calc(100dvh - 61px);
+    overflow: auto;
+    padding: 1rem var(--container-pad);
+    background: var(--color-surface);
 }
 @media (min-width: 768px) {
   .mobile-menu {
@@ -49,7 +48,7 @@ watch(() => props.open, (val) => {
 .mobile-nav-link {
   display: block;
   font-family: var(--font-heading);
-  font-size: var(--text-xl);
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--color-text-muted);
   text-decoration: none;

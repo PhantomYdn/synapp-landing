@@ -1,7 +1,7 @@
 <template>
   <div class="pricing-view">
-    <PageHero badge="Pricing" title="Enterprise, Built Around Your Team"
-      sub="Start with a paid pilot, then move to a contract that fits your deployment." />
+    <PageHero badge="Pricing" title="Enterprise pricing"
+      sub="Try SynApp with your own Telegram groups before committing to a contract." />
     <section class="section" aria-labelledby="enterprise-heading">
       <div class="container container--narrow">
         <div class="enterprise-offer glass">
@@ -24,10 +24,9 @@
           <p>The tools to run your Telegram operations, organized around the way your team works.</p>
         </div>
         <div class="included-grid">
-          <article v-for="(group, index) in includedFeatureGroups" :key="group.label" class="capability-card">
+          <article v-for="group in includedFeatureGroups" :key="group.label" class="capability-card">
             <div class="capability-card__top">
               <span class="capability-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path :d="group.icon" /></svg></span>
-              <span class="capability-card__index" aria-hidden="true">0{{ index + 1 }}</span>
             </div>
             <span class="capability-card__label">{{ group.label }}</span>
             <h3>{{ group.title }}</h3>
@@ -90,6 +89,7 @@ usePageMeta('pricing')
 </script>
 
 <style scoped>
+.pricing-view > .page-hero + .section { padding-top: 0; }
 .enterprise-offer { padding: clamp(1.5rem, 5vw, 3rem); border-radius: var(--radius-xl); text-align: center; }
 .offer-label { color: var(--color-accent-blue); font-weight: 700; }
 h2 { color: var(--color-white); font-size: clamp(1.6rem, 4vw, 2.5rem); margin-bottom: var(--space-5); }
@@ -102,15 +102,19 @@ h2 { color: var(--color-white); font-size: clamp(1.6rem, 4vw, 2.5rem); margin-bo
 .availability-heading h2 { margin-bottom: var(--space-3); }
 .availability-heading p { color: var(--color-text-muted); line-height: 1.75; }
 .included-grid { display: grid; gap: var(--space-5); }
-.capability-card { --capability-accent: 56, 189, 248; display: flex; flex-direction: column; min-width: 0; padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid rgba(var(--capability-accent), .25); border-radius: var(--radius-xl); background: radial-gradient(ellipse at 100% 0, rgba(var(--capability-accent), .12), transparent 65%), #101727; transition: border-color 200ms ease, transform 200ms ease; }
-.capability-card:nth-child(2) { --capability-accent: 167, 139, 250; }
-.capability-card:nth-child(3) { --capability-accent: 45, 212, 191; }
-.capability-card:nth-child(4) { --capability-accent: 244, 114, 182; }
-.capability-card:hover { transform: translateY(-3px); border-color: rgba(var(--capability-accent), .55); }
+.capability-card {
+  --capability-accent: 85, 199, 251;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
 .capability-card__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6); }
 .capability-card__icon { display: grid; place-items: center; width: 54px; height: 54px; color: rgb(var(--capability-accent)); border: 1px solid rgba(var(--capability-accent), .35); border-radius: 16px; background: rgba(var(--capability-accent), .1); }
 .capability-card__icon svg { width: 25px; height: 25px; }
-.capability-card__index { color: rgba(var(--capability-accent), .5); font-size: 2rem; font-weight: 700; letter-spacing: -.05em; }
 .capability-card__label { font-size: var(--text-xs); font-weight: 600; color: rgb(var(--capability-accent)); margin-bottom: var(--space-3); }
 .capability-card h3 { font-size: clamp(1.35rem, 2.5vw, 1.7rem); letter-spacing: -.03em; line-height: 1.3; }
 .capability-card__description { color: var(--color-text-muted); line-height: 1.7; margin-bottom: var(--space-6); }
@@ -131,7 +135,7 @@ h2 { color: var(--color-white); font-size: clamp(1.6rem, 4vw, 2.5rem); margin-bo
 .journey-intro h2 { margin-bottom: var(--space-3); }
 .pilot-steps { display: grid; gap: var(--space-5); padding: 0; list-style: none; }
 .pilot-step { position: relative; display: flex; flex-direction: column; margin: 0; padding: clamp(1.5rem, 3vw, 2rem); border: 1px solid var(--color-border-strong); border-radius: var(--radius-xl); background: linear-gradient(145deg, rgba(20, 34, 60, .8), rgba(8, 11, 23, .65)); }
-.pilot-step--featured { border-color: rgba(15, 165, 233, .55); background: linear-gradient(145deg, rgba(15, 165, 233, .18), rgba(20, 34, 60, .8)); box-shadow: 0 12px 48px rgba(15, 165, 233, .08); }
+.pilot-step--featured { border-color: var(--color-action); background: var(--color-surface-2); }
 .step-top { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-8); }
 .step-number { font-size: 2.5rem; line-height: 1; font-weight: 700; letter-spacing: -.06em; color: var(--color-accent-blue); }
 .step-label { font-size: var(--text-xs); color: var(--color-text-muted); border: 1px solid var(--color-border-strong); border-radius: 999px; padding: .35rem .65rem; }

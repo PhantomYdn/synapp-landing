@@ -64,9 +64,7 @@ const painPoints = [
 </script>
 
 <style scoped>
-.problem-section {
-  background: linear-gradient(180deg, transparent 0%, rgba(20, 29, 53, 0.3) 50%, transparent 100%);
-}
+
 
 .problem-grid {
   display: grid;
@@ -90,7 +88,7 @@ const painPoints = [
   padding: var(--space-6);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: rgba(16, 23, 43, 0.4);
+  background: var(--color-surface);
   transition: border-color var(--transition-base), background var(--transition-base);
   display: flex;
   flex-direction: column;
@@ -108,10 +106,10 @@ const painPoints = [
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(236, 71, 153, 0.08);
+  background: #193047;
   border: 1px solid rgba(236, 71, 153, 0.15);
   border-radius: var(--radius-md);
-  color: var(--color-accent-pink);
+  color: var(--color-action);
   flex-shrink: 0;
 }
 

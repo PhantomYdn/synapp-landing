@@ -92,9 +92,9 @@ const steps = [
 
 .step__number {
   font-family: var(--font-heading);
-  font-size: var(--text-4xl);
+  font-size: var(--text-base);
   font-weight: 700;
-  color: rgba(255,255,255,0.05);
+  color: var(--color-text-faint);
   letter-spacing: -0.04em;
   line-height: 1;
   position: absolute;

@@ -3,7 +3,7 @@
         <div class="container site-footer__inner">
             <div class="site-footer__brand">
                 <RouterLink to="/" class="footer-logo" aria-label="SynApp home">
-                    <img src="/long_white.svg" alt="SynApp Logo" class="logo-icon" aria-hidden="true"/>
+                    <img src="/full_white.svg" alt="SynApp Logo" class="logo-icon" aria-hidden="true"/>
                 </RouterLink>
                 <p class="footer-tagline">{{ t('footer.tagline') }}</p>
 
@@ -97,10 +97,7 @@ const socialLinks = [
     text-decoration: none;
 }
 
-.footer-logo__icon {
-    width: 28px;
-    height: 28px;
-}
+.logo-icon { width: 144px; }
 
 .footer-logo__wordmark {
     font-family: var(--font-heading);
@@ -158,9 +155,9 @@ const socialLinks = [
 
 @media (min-width: 768px) {
     .site-footer__nav {
-        flex-direction: column;
-        gap: var(--space-3);
-        align-items: flex-end;
+        display: grid;
+        grid-template-columns: repeat(3, max-content);
+        gap: 1rem 2rem;
     }
 }
 

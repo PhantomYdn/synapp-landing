@@ -1,18 +1,10 @@
 <template>
   <section class="final-cta" aria-labelledby="final-cta-heading">
-    <div class="final-cta__bg" aria-hidden="true">
-      <div class="final-cta__orb final-cta__orb--blue"></div>
-      <div class="final-cta__orb final-cta__orb--pink"></div>
-    </div>
     <div class="container final-cta__inner">
       <div class="final-cta__content reveal">
-        <span class="pill">Ready to take control?</span>
-        <h2 id="final-cta-heading" class="final-cta__title reveal reveal--delay-1">
-          Your Telegram Operations,<br />
-          <span class="gradient-text">Under Control.</span>
-        </h2>
+        <h2 id="final-cta-heading" class="final-cta__title">See SynApp with your team’s workflow</h2>
         <p class="final-cta__sub reveal reveal--delay-2">
-          Book a demo and see exactly how SynApp would work for your setup. No pressure — just a clear look at what's possible.
+          Bring a real onboarding or access question. We’ll walk through it together.
         </p>
         <div class="final-cta__actions reveal reveal--delay-3">
           <RouterLink to="/contact/" class="final-btn final-btn--primary">
@@ -38,35 +30,6 @@
   border-top: 1px solid var(--color-border);
 }
 
-.final-cta__bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.final-cta__orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-}
-
-.final-cta__orb--blue {
-  width: 600px;
-  height: 600px;
-  bottom: -200px;
-  left: 50%;
-  transform: translateX(-60%);
-  background: rgba(15, 165, 233, 0.12);
-}
-
-.final-cta__orb--pink {
-  width: 400px;
-  height: 400px;
-  top: -100px;
-  right: 10%;
-  background: rgba(236, 71, 153, 0.09);
-}
-
 .final-cta__inner {
   position: relative;
   z-index: 1;
@@ -81,7 +44,7 @@
 }
 
 .final-cta__title {
-  font-size: var(--text-5xl);
+  font-size: var(--text-4xl);
   letter-spacing: -0.04em;
   line-height: 1.08;
   max-width: 16ch;

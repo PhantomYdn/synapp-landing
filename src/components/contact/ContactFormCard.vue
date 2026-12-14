@@ -257,7 +257,7 @@ async function handleSubmit() {
 
 .form-input {
   width: 100%;
-  background: rgba(8, 11, 23, 0.6);
+  background: var(--color-bg);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   padding: 0.75rem 1rem;
@@ -273,7 +273,7 @@ async function handleSubmit() {
 }
 
 .form-input:focus {
-  border-color: rgba(15, 165, 233, 0.5);
+  border-color: var(--color-action);
   box-shadow: 0 0 0 3px rgba(15, 165, 233, 0.12);
 }
 
