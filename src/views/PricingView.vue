@@ -95,8 +95,8 @@ usePageMeta('pricing')
 h2 { color: var(--color-white); font-size: clamp(1.6rem, 4vw, 2.5rem); margin-bottom: var(--space-5); }
 .offer-pilot { font-size: var(--text-xl); color: var(--color-white); }
 .offer-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); margin-top: var(--space-8); }
-.offer-button { padding: 0.875rem 1.5rem; border-radius: var(--radius-md); background: var(--color-accent-blue); color: white; font-weight: 600; }
-.offer-button--secondary { background: transparent; border: 1px solid var(--color-border-strong); }
+.offer-button { padding: 0.875rem 1.5rem; border-radius: var(--radius-md); background: var(--color-action); color: var(--color-bg); font-weight: 600; }
+.offer-button--secondary { color: white; background: transparent; border: 1px solid var(--color-border-strong); }
 .offer-button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 .availability-heading { max-width: 42rem; margin: 0 auto var(--space-10); text-align: center; }
 .availability-heading h2 { margin-bottom: var(--space-3); }

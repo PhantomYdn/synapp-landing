@@ -72,8 +72,8 @@ watch(() => props.open, (val) => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-accent-blue);
-  color: #fff;
+  background: var(--color-action);
+  color: var(--color-bg);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: var(--text-base);
@@ -84,7 +84,7 @@ watch(() => props.open, (val) => {
 }
 
 .mobile-cta:hover {
-  background: #0c94d1;
+  background: var(--color-action-hover);
 }
 
 /* Transition */

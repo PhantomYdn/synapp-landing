@@ -135,13 +135,13 @@ import {enterpriseOffer} from '@/data/pricing'
 }
 
 .teaser-btn--primary {
-    background: var(--color-accent-blue);
-    color: #fff;
+    background: var(--color-action);
+    color: var(--color-bg);
     border: none;
 }
 
 .teaser-btn--primary:hover {
-    background: #0c94d1;
+    background: var(--color-action-hover);
     transform: translateY(-1px);
     box-shadow: 0 6px 24px rgba(15, 165, 233, 0.4);
 }

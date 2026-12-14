@@ -170,14 +170,14 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
 }
 
 .btn--primary {
-    background: var(--color-accent-blue);
-    color: #fff;
+    background: var(--color-action);
+    color: var(--color-bg);
     padding: 0.625rem 1.25rem;
     font-size: var(--text-sm);
 }
 
 .btn--primary:hover {
-    background: #0c94d1;
+    background: var(--color-action-hover);
     transform: translateY(-1px);
     box-shadow: 0 4px 20px rgba(15, 165, 233, 0.35);
 }

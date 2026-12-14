@@ -263,12 +263,12 @@ const socialLinks = [
 }
 
 .hero-btn--primary {
-    background: var(--color-accent-blue);
-    color: #fff;
+    background: var(--color-action);
+    color: var(--color-bg);
 }
 
 .hero-btn--primary:hover {
-    background: #0c94d1;
+    background: var(--color-action-hover);
     transform: translateY(-2px);
     box-shadow: 0 8px 32px rgba(15, 165, 233, 0.45);
 }

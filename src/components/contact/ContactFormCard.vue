@@ -310,8 +310,8 @@ async function handleSubmit() {
   width: 100%;
   margin-top: var(--space-6);
   padding: 0.9375rem;
-  background: var(--color-accent-blue);
-  color: #fff;
+  background: var(--color-action);
+  color: var(--color-bg);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: var(--text-base);
@@ -322,7 +322,7 @@ async function handleSubmit() {
 }
 
 .form-submit:hover:not(:disabled) {
-  background: #0c94d1;
+  background: var(--color-action-hover);
   transform: translateY(-1px);
   box-shadow: 0 6px 24px rgba(15,165,233,0.4);
 }
