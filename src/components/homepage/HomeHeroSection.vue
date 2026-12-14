@@ -254,7 +254,7 @@ const socialLinks = [
     overflow: hidden;
     border-radius: var(--radius-lg);
     background: #000;
-    box-shadow: 0 0 0 1px var(--color-border-strong), 0 20px 60px rgba(0,0,0,.3);
+    box-shadow: 0 12px 36px rgba(0,0,0,.18);
 }
 .hero-video__frame {
     position: absolute;
@@ -289,17 +289,18 @@ const socialLinks = [
     position: absolute;
     z-index: -1;
     pointer-events: none;
-    inset: -44% -35% -30%;
+    /* Fade every ellipse to transparent before the layer or section ends. */
+    inset: -90px -32% -36px;
     background:
-        radial-gradient(ellipse 40% 43% at 68% 32%, rgba(244, 77, 170, .52), transparent),
-        radial-gradient(ellipse 42% 45% at 34% 61%, rgba(16, 179, 255, .48), transparent),
-        radial-gradient(ellipse 44% 46% at 54% 46%, rgba(132, 85, 255, .5), transparent);
-    opacity: .14;
+        radial-gradient(ellipse 32% 40% at 67% 41%, rgba(244, 77, 170, .24), transparent),
+        radial-gradient(ellipse 32% 44% at 33% 54%, rgba(16, 179, 255, .22), transparent),
+        radial-gradient(ellipse 48% 48% at 50% 49%, rgba(132, 85, 255, .18), transparent);
+    opacity: .18;
     transition: opacity .42s ease;
 }
-.hero__media:has(.hero-video:focus-within)::before { opacity: 1; }
+.hero__media:has(.hero-video:focus-within)::before { opacity: .85; }
 @media (hover: hover) {
-    .hero__media:has(.hero-video:hover)::before { opacity: 1; }
+    .hero__media:has(.hero-video:hover)::before { opacity: .85; }
 }
 @media (prefers-reduced-motion: reduce) {
     .hero__media::before { transition: none; }
