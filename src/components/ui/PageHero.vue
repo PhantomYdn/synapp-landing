@@ -46,6 +46,7 @@ withDefaults(
   letter-spacing: -0.04em;
   line-height: 1.05;
   max-width: 27ch;
+  text-shadow: 0 4px 30px rgba(129, 158, 255, .16);
 }
 
 .page-hero__sub {

@@ -1,12 +1,13 @@
 :root {
   /* Colors */
-  --color-bg: #0b1220;
+  --color-bg: #090e1c;
   --color-surface: #101a2b;
   --color-surface-2: #17263b;
   --color-accent-blue: #55c7fb;
   --mint-rgb: 82, 222, 189;
   --violet-rgb: 185, 157, 255;
   --rose-rgb: 250, 140, 191;
+  --brand-spectrum: linear-gradient(110deg, #42caff 5%, #a5a1ff 52%, #ff82c0 96%);
   --ambient-light:
     radial-gradient(ellipse 42% 26rem at 12% 6rem, rgba(14, 165, 233, .17), transparent 100%),
     radial-gradient(ellipse 38% 30rem at 88% 11rem, rgba(219, 66, 156, .14), transparent 100%),
@@ -60,7 +61,7 @@
   --radius-sm: 6px;
   --radius-md: 7px;
   --radius-lg: 10px;
-  --radius-xl: 12px;
+  --radius-xl: 16px;
   --radius-full: 9999px;
 
   /* Transitions */

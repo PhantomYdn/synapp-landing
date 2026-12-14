@@ -27,7 +27,9 @@ withDefaults(
   display: flex;
   gap: 1rem;
   padding: 1.5rem;
-  border-top: 1px solid var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(145deg, var(--color-surface-2), var(--color-surface) 65%);
 }
 .feature-card__icon { color: var(--color-action); }
 .feature-card__icon :deep(svg) { width: 24px; height: 24px; }

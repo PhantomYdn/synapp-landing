@@ -90,7 +90,10 @@ usePageMeta('pricing')
 
 <style scoped>
 .pricing-view > .page-hero + .section { padding-top: 0; }
-.enterprise-offer { padding: clamp(1.5rem, 5vw, 3rem); border-radius: var(--radius-xl); text-align: center; }
+.enterprise-offer {
+  background: linear-gradient(115deg, #112943, #161c35 56%, #271b35) padding-box, var(--brand-spectrum) border-box;
+  border-color: transparent;
+  padding: clamp(1.5rem, 5vw, 3rem); border-radius: var(--radius-xl); text-align: center; }
 .offer-label { color: var(--color-accent-blue); font-weight: 700; }
 h2 { color: var(--color-white); font-size: clamp(1.6rem, 4vw, 2.5rem); margin-bottom: var(--space-5); }
 .offer-pilot { font-size: var(--text-xl); color: var(--color-white); }
@@ -108,7 +111,7 @@ h2 { color: var(--color-white); font-size: clamp(1.6rem, 4vw, 2.5rem); margin-bo
   flex-direction: column;
   min-width: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
-  background: var(--color-surface);
+  background: radial-gradient(ellipse at top left, rgba(var(--capability-accent), .12), transparent 65%), var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
 }

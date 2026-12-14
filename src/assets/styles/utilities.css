@@ -58,19 +58,30 @@
 }
 
 .pill {
+  --badge-color: 85, 199, 251;
   display: inline-flex;
   align-items: center;
-  gap: .6rem;
-  font-size: .79rem;
+  padding: .3rem .85rem;
+  font-size: .82rem;
   font-weight: 600;
-  color: var(--color-accent-blue);
-  letter-spacing: .025em;
+  color: rgb(var(--badge-color));
+  background: rgba(var(--badge-color), .09);
+  border: 1px solid rgba(var(--badge-color), .25);
+  border-radius: var(--radius-full);
 }
-.pill::before {
-  content: '';
-  width: 1.4rem;
-  height: 2px;
-  background: currentColor;
+.pill--pink { --badge-color: var(--rose-rgb); }
+
+@supports (background-clip: text) {
+  .gradient-text {
+    background: var(--brand-spectrum);
+    background-clip: text;
+    color: transparent;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}
+@media (forced-colors: active) {
+  .gradient-text { color: CanvasText; }
 }
 
 /* Visually hidden */

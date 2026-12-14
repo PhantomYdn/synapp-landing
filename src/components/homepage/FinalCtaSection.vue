@@ -2,7 +2,7 @@
   <section class="final-cta" aria-labelledby="final-cta-heading">
     <div class="container final-cta__inner">
       <div class="final-cta__content reveal">
-        <h2 id="final-cta-heading" class="final-cta__title">See SynApp with your team’s workflow</h2>
+        <h2 id="final-cta-heading" class="final-cta__title">See SynApp with <span class="gradient-text">your team’s workflow</span></h2>
         <p class="final-cta__sub reveal reveal--delay-2">
           Bring a real onboarding or access question. We’ll walk through it together.
         </p>

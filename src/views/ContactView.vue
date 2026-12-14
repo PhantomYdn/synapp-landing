@@ -1,7 +1,7 @@
 <template>
     <div class="contact-view">
         <PageHero
-            badge="Get in Touch"
+            badge="Get in Touch" badge-variant="pink"
             :title="t('contact.hero_title')"
             :sub="t('contact.hero_sub')"
         />

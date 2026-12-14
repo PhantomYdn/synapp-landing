@@ -13,7 +13,7 @@
                         <option value="">Jump to a workflow</option>
                         <option v-for="group in featureGroups" :key="group.id" :value="group.id">{{ group.title }}</option>
                     </select>
-                    <RouterLink v-for="group in featureGroups" :key="group.id" :to="{ hash: '#' + group.id }">{{ group.title }}</RouterLink>
+                    <RouterLink active-class="" exact-active-class="" v-for="group in featureGroups" :key="group.id" :aria-current="$route.hash === '#' + group.id ? 'location' : undefined" :to="{ hash: '#' + group.id }">{{ group.title }}</RouterLink>
                 </nav>
 
                 <div
@@ -116,15 +116,29 @@ useRevealOnScroll()
 .feature-group__desc { font-size: var(--text-lg); color: var(--color-text-muted); line-height: 1.7; }
 .feature-group__items { display: grid; gap: var(--space-6); }
 .feature-item {
-  min-width: 0; position: relative; border: 1px solid var(--color-border); border-radius: var(--radius-xl);
-  background: var(--color-surface);
+  min-width: 0;
+  position: relative;
+  border: 1px solid rgba(var(--feature-accent), .24);
+  border-radius: var(--radius-xl);
+  background: radial-gradient(ellipse at 0 0, rgba(var(--feature-accent), .12), transparent 62%), var(--color-surface);
   padding: clamp(1.25rem, 3vw, 2.5rem);
   transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 .feature-item__layout { display: grid; gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
 .feature-item__content { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 .feature-item__top { display: flex; align-items: center; gap: var(--space-4); }
-.feature-item__icon { flex: none; display: grid; color: rgb(var(--feature-accent)); }
+.feature-item:focus-within, .feature-item:hover { border-color: rgba(var(--feature-accent), .48); }
+.feature-item__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 5vw, 52px);
+  aspect-ratio: 1;
+  color: rgb(var(--feature-accent));
+  border: 1px solid rgba(var(--feature-accent), .32);
+  border-radius: 13px;
+  background: rgba(var(--feature-accent), .12);
+}
 .feature-item__icon :deep(svg) { width: 26px; height: 26px; }
 .feature-item__title { font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 700; color: var(--color-white); letter-spacing: -.03em; line-height: 1.25; }
 .feature-item__desc { font-size: var(--text-base); color: var(--color-text-muted); line-height: 1.75; }
@@ -267,7 +281,8 @@ useRevealOnScroll()
     border-radius: var(--radius-md);
     color: var(--color-text-muted);
 }
-.workflows a:hover, .workflows a:focus-visible {
+.workflows a:hover, .workflows a:focus-visible, .workflows a[aria-current="location"] {
+    background: rgba(56,189,248,.12);
     color: white;
     border-color: var(--color-accent-blue);
 }

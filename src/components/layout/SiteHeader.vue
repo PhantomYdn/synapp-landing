@@ -70,7 +70,7 @@ onUnmounted(() => window.removeEventListener('resize', checkWidth))
     gap: 8px;
 }
 .site-header__inner { min-height: 68px; gap: clamp(12px, 3vw, 44px); }
-.logo-icon { width: clamp(104px, 31vw, 156px); }
+.logo-icon { width: clamp(104px, 33vw, 180px); }
 .site-header__actions { margin-left: auto; }
 .nav-link, .btn, .mobile-toggle {
     display: inline-flex;
@@ -92,6 +92,7 @@ onUnmounted(() => window.removeEventListener('resize', checkWidth))
 .btn:hover { background: var(--color-action-hover); }
 .mobile-toggle { display: none; width: 40px; padding: 0; border: 1px solid var(--color-border-strong); }
 @media (max-width: 930px) {
+    .logo-icon { max-width: 145px; }
     .nav-link { padding: 0 8px; }
     .site-header__nav { gap: 2px; }
 }

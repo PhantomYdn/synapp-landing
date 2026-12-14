@@ -107,7 +107,24 @@ const socialLinks = [
 }
 
 /* Badge (corporate blue -> pink) */
-.hero__badge { align-self: flex-start; }
+.hero__badge {
+    align-self: flex-start;
+    gap: .65rem;
+    padding: .5rem 1rem;
+    color: white;
+    border-color: transparent;
+    background: linear-gradient(100deg, #13324c, #302038) padding-box,
+                linear-gradient(100deg, #2596ce, #b04786) border-box;
+    box-shadow: 0 0 24px rgba(49, 163, 243, .14);
+}
+.hero__badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-action);
+    box-shadow: 0 0 10px var(--color-action);
+}
 .hero__headline {
     font-size: clamp(2.1rem, 4.25vw, 3.55rem);
     letter-spacing: -0.045em;
@@ -240,8 +257,8 @@ const socialLinks = [
 }
 
 /* Brand-colored buttons with a matching glow */
-.hero-social__link--x { background: #050912; border-color: var(--color-border-strong); }
-.hero-social__link--linkedin { background: #0a66c2; }
+.hero-social__link--x { background: #050912; box-shadow: 0 4px 18px #ffffff12; border-color: var(--color-border-strong); }
+.hero-social__link--linkedin { background: #0a66c2; box-shadow: 0 4px 20px #0a66c242; }
 .hero-social__link:hover { border-color: var(--color-action); }
 .hero-social { margin-top: var(--space-5); }
 @media (max-width: 480px) {
@@ -304,15 +321,5 @@ const socialLinks = [
 }
 @media (prefers-reduced-motion: reduce) {
     .hero__media::before { transition: none; }
-}
-@supports (background-clip: text) {
-    .hero__headline .gradient-text {
-        background: linear-gradient(110deg, #53d7ff, #8cb4ff 55%, #c3a2ff);
-        background-clip: text;
-        color: transparent;
-    }
-}
-@media (forced-colors: active) {
-    .hero__headline .gradient-text { color: CanvasText; }
 }
 </style>
