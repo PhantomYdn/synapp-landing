@@ -45,7 +45,7 @@
                                     <a v-if="feature.documentationLink" :href="feature.documentationLink" class="feature-item__link">Read the guide <span aria-hidden="true">↗</span></a>
                                 </div>
                                 <div v-if="!feature.documentationLink" class="feature-item__media">
-                                    <ScreenshotPlaceholder :label="feature.screenshotLabel" ratio="13/9" :src="baseScreenShotPath + feature.id + '.png'" />
+                                    <ScreenshotPlaceholder :label="feature.screenshotLabel" ratio="13/9" :src="baseScreenShotPath + feature.id + '.webp'" />
                                 </div>
                             </div>
                         </article>

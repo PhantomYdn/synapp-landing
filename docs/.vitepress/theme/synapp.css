@@ -36,7 +36,7 @@
     content: '';
     order: 1; width: 100%;
     aspect-ratio: 13 / 9;
-    background: url('../../../public/images/the-solution.png') center / contain no-repeat;
+    background: url('../../../public/images/the-solution.webp') center / contain no-repeat;
     border-radius: 10px;
     border: 1px solid var(--vp-c-divider);
   }

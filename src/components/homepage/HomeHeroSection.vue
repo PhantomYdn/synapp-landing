@@ -32,7 +32,7 @@
 
             <div class="hero__media reveal reveal--delay-2">
                 <div class="hero-video">
-                    <iframe class="hero-video__frame" src="https://www.youtube-nocookie.com/embed/ZgkF4rOarx0"
+                    <iframe loading="lazy" class="hero-video__frame" src="https://www.youtube-nocookie.com/embed/ZgkF4rOarx0"
                         title="SynApp product demo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
                 </div>
                 <div class="hero-social" role="group" aria-label="SynApp on social media">
