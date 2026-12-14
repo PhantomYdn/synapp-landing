@@ -8,7 +8,10 @@
 
         <section class="section features-main" aria-label="Features">
             <div class="container">
-                <!-- Feature groups -->
+                <nav aria-label="Jump to workflow" class="workflows">
+                    <RouterLink v-for="group in featureGroups" :key="group.id" :to="{ hash: '#' + group.id }">{{ group.title }}</RouterLink>
+                </nav>
+
                 <div
                     v-for="(group, gi) in featureGroups"
                     :key="group.id"
@@ -248,4 +251,21 @@ useRevealOnScroll()
     font-weight: 500;
 }
 
+.workflows {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .6rem;
+    margin-bottom: 3rem;
+}
+.workflows a {
+    padding: .65rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+}
+.workflows a:hover, .workflows a:focus-visible {
+    color: white;
+    border-color: var(--color-accent-blue);
+}
 </style>

@@ -20,8 +20,8 @@
   "home": {
     "hero": {
       "badge": "Telegram Management Platform",
-      "headline": "Control Every Chat. Every User. At Scale.",
-      "sub": "SynApp gives operations teams a unified dashboard to manage Telegram chats, users, permissions, and automation \u2014 without the manual overhead.",
+      "headline": "Manage Telegram access across every chat",
+      "sub": "See who belongs to each group, invite new teammates by tag and remove access across multiple chats in one go.",
       "cta_primary": "Book a Demo",
       "cta_secondary": "See Features"
     }
@@ -45,8 +45,8 @@
   },
   "features": {
     "hero_badge": "Full Feature Set",
-    "hero_title": "Everything You Need to Run Telegram at Scale",
-    "hero_sub": "SynApp replaces a dozen manual workflows with one structured platform. Here's what's under the hood."
+    "hero_title": "Explore the SynApp console",
+    "hero_sub": "Choose a workflow and open any screenshot for a closer look."
   },
   "pricing": {
     "hero_badge": "Pricing",

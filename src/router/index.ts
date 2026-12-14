@@ -37,7 +37,7 @@ export function createSiteRouter(history: RouterHistory) {
     ],
     scrollBehavior(to, _from, savedPosition) {
       if (savedPosition) return savedPosition
-      if (to.hash) return { el: to.hash, behavior: 'smooth' }
+      if (to.hash) return { el: to.hash, top: to.name === 'features' ? 96 : 0, behavior: 'smooth' }
       return { top: 0, behavior: 'smooth' }
     },
   })

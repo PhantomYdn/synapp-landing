@@ -7,6 +7,7 @@
         tabindex="0"
         @click="openModal"
         @keydown.enter="openModal"
+        @keydown.space.prevent="openModal"
     >
         <img
             v-if="src"
@@ -31,12 +32,13 @@
                 class="screenshot-modal"
                 @click.self="closeModal"
                 @keydown.esc="closeModal"
+                @keydown.tab.prevent
                 role="dialog"
                 aria-modal="true"
                 :aria-label="`${label} – enlarged view`"
             >
                 <div class="screenshot-modal__content">
-                    <button class="screenshot-modal__close" @click="closeModal" aria-label="Close enlarged view">
+                    <button ref="closeButton" class="screenshot-modal__close" @click="closeModal" aria-label="Close enlarged view">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="18" y1="6" x2="6" y2="18" />
                             <line x1="6" y1="6" x2="18" y2="18" />
@@ -50,7 +52,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref, nextTick, onUnmounted } from 'vue'
 
 const props = withDefaults(
     defineProps<{
@@ -63,23 +65,25 @@ const props = withDefaults(
 
 const isModalOpen = ref(false)
 
+const closeButton = ref<HTMLButtonElement>()
+let previousFocus: HTMLElement | null = null
 const openModal = () => {
+    previousFocus = document.activeElement as HTMLElement | null
     if (props.src) {
         isModalOpen.value = true
+        nextTick(() => closeButton.value?.focus())
         document.body.style.overflow = 'hidden'
     }
 }
 
 const closeModal = () => {
     isModalOpen.value = false
+    previousFocus?.focus()
     document.body.style.overflow = ''
 }
 
-// Clean up body overflow if component unmounts while modal is open
-watch(isModalOpen, (newVal) => {
-    if (!newVal) {
-        document.body.style.overflow = ''
-    }
+onUnmounted(() => {
+    if (isModalOpen.value) document.body.style.overflow = ''
 })
 </script>
 
@@ -87,7 +91,7 @@ watch(isModalOpen, (newVal) => {
 .screenshot-placeholder {
     width: 100%;
     background: var(--color-surface);
-    border: 1px dashed var(--color-border-strong);
+    border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-lg);
     overflow: hidden;
     position: relative;
@@ -145,13 +149,13 @@ watch(isModalOpen, (newVal) => {
 
 .screenshot-modal__content {
     position: relative;
-    max-width: 95vw;
+    max-width: 92vw;
     max-height: 95vh;
 }
 
 .screenshot-modal__image {
     display: block;
-    max-width: 95vw;
+    max-width: 92vw;
     max-height: 95vh;
     width: auto;
     height: auto;
@@ -163,7 +167,7 @@ watch(isModalOpen, (newVal) => {
 .screenshot-modal__close {
     position: absolute;
     top: -12px;
-    right: -12px;
+    right: 0;
     width: 40px;
     height: 40px;
     border: none;

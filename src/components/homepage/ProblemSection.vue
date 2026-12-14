@@ -5,8 +5,8 @@
         badge="The Problem"
         badge-variant="pink"
         id="problem-heading"
-        title="Telegram Doesn't Scale Natively"
-        sub="When you're managing dozens of chats and thousands of users, the gaps become operational liabilities."
+        title="Who still has access?"
+        sub="When someone changes teams, checking every Telegram group by hand makes it easy to miss one."
         center
       />
 

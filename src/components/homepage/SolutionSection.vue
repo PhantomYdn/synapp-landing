@@ -5,8 +5,8 @@
         <div class="solution-content">
           <AppSectionIntro
             badge="The Solution"
-            title="One Platform. Total Control."
-            sub="SynApp replaces scattered Telegram admin work with a structured operations platform. Every chat, every user, every action — managed from one place."
+            title="See which chats need attention"
+            sub="Open the dashboard to find chats missing the bot, review pending invitations and check the status of background tasks."
             id="solution-heading"
           />
 
