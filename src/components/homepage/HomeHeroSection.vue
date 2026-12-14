@@ -278,4 +278,40 @@ const socialLinks = [
     }
     .hero-social__link svg { width: 16px; }
 }
+
+.hero__media {
+    position: relative;
+    isolation: isolate;
+}
+/* Keep the glow behind the iframe so it never covers the player controls. */
+.hero__media::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: -44% -35% -30%;
+    background:
+        radial-gradient(ellipse 40% 43% at 68% 32%, rgba(244, 77, 170, .52), transparent),
+        radial-gradient(ellipse 42% 45% at 34% 61%, rgba(16, 179, 255, .48), transparent),
+        radial-gradient(ellipse 44% 46% at 54% 46%, rgba(132, 85, 255, .5), transparent);
+    opacity: .14;
+    transition: opacity .42s ease;
+}
+.hero__media:has(.hero-video:focus-within)::before { opacity: 1; }
+@media (hover: hover) {
+    .hero__media:has(.hero-video:hover)::before { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero__media::before { transition: none; }
+}
+@supports (background-clip: text) {
+    .hero__headline .gradient-text {
+        background: linear-gradient(110deg, #53d7ff, #8cb4ff 55%, #c3a2ff);
+        background-clip: text;
+        color: transparent;
+    }
+}
+@media (forced-colors: active) {
+    .hero__headline .gradient-text { color: CanvasText; }
+}
 </style>

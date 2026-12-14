@@ -140,7 +140,7 @@ useRevealOnScroll()
     width: 20px;
     height: 20px;
     flex-shrink: 0;
-    color: var(--color-accent-blue);
+    color: rgb(var(--mint-rgb));
     margin-top: 1px;
 }
 

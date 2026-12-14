@@ -4,6 +4,13 @@
   --color-surface: #101a2b;
   --color-surface-2: #17263b;
   --color-accent-blue: #55c7fb;
+  --mint-rgb: 82, 222, 189;
+  --violet-rgb: 185, 157, 255;
+  --rose-rgb: 250, 140, 191;
+  --ambient-light:
+    radial-gradient(ellipse 42% 26rem at 12% 6rem, rgba(14, 165, 233, .17), transparent 100%),
+    radial-gradient(ellipse 38% 30rem at 88% 11rem, rgba(219, 66, 156, .14), transparent 100%),
+    radial-gradient(ellipse 36% 22rem at 60% 19rem, rgba(105, 88, 232, .09), transparent 100%);
   --color-action: #38bdf8;
   --color-action-hover: #7dd3fc;
   --color-accent-pink: #fb8b9b;

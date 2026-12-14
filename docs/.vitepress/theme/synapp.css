@@ -41,3 +41,9 @@
     border: 1px solid var(--vp-c-divider);
   }
 }
+
+.dark .VPHome {
+  background:
+    radial-gradient(ellipse 44% 25rem at 12% 0, rgba(14,165,233,.15), transparent),
+    radial-gradient(ellipse 42% 28rem at 90% 14rem, rgba(202,77,190,.13), transparent);
+}

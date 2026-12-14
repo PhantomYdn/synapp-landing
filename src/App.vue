@@ -26,6 +26,7 @@ import SiteFooter from '@/components/layout/SiteFooter.vue'
 
 .main-content {
   flex: 1;
+  background: var(--ambient-light);
 }
 
 /* Custom cursor styles — global because cursor is appended to body */

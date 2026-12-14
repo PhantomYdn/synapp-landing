@@ -108,6 +108,9 @@ useRevealOnScroll()
 .features-main { padding-top: 0; }
 .features-main .feature-group:first-of-type { padding-top: 0; }
 .feature-group { --feature-accent: 56, 189, 248; padding-block: var(--section-space-sm); scroll-margin-top: 6rem; }
+#user-management, #invitations { --feature-accent: var(--mint-rgb); }
+#tags-automation, #data-sync { --feature-accent: var(--violet-rgb); }
+#integrations, #messaging { --feature-accent: var(--rose-rgb); }
 .feature-group__header { margin-bottom: var(--space-8); max-width: 48rem; }
 .feature-group__badge { color: var(--color-white); font-size: clamp(1.8rem, 4vw, 2.75rem); letter-spacing: -.04em; line-height: 1.15; margin-bottom: var(--space-4); }
 .feature-group__desc { font-size: var(--text-lg); color: var(--color-text-muted); line-height: 1.7; }

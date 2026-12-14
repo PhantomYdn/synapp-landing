@@ -33,4 +33,6 @@ withDefaults(
 .feature-card__icon :deep(svg) { width: 24px; height: 24px; }
 .feature-card__title { font-size: var(--text-lg); font-weight: 700; color: var(--color-white); letter-spacing: -.025em; margin-bottom: var(--space-3); }
 .feature-card__desc { font-size: var(--text-base); color: var(--color-text-muted); line-height: 1.75; }
+.feature-card:nth-child(3n + 2) .feature-card__icon { color: rgb(var(--mint-rgb)); }
+.feature-card:nth-child(3n) .feature-card__icon { color: rgb(var(--violet-rgb)); }
 </style>

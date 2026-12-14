@@ -111,4 +111,9 @@
   border-color: var(--color-border-strong);
   transform: translateY(-1px);
 }
+.final-cta {
+  background:
+    radial-gradient(ellipse 46% 100% at 32% 100%, rgba(14,165,233,.16), transparent),
+    radial-gradient(ellipse 42% 95% at 73% 80%, rgba(154,93,255,.14), transparent);
+}
 </style>

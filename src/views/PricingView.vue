@@ -112,6 +112,10 @@ h2 { color: var(--color-white); font-size: clamp(1.6rem, 4vw, 2.5rem); margin-bo
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
 }
+.capability-card:nth-child(2) { --capability-accent: var(--mint-rgb); }
+.capability-card:nth-child(3) { --capability-accent: var(--violet-rgb); }
+.capability-card:nth-child(4) { --capability-accent: var(--rose-rgb); }
+.offer-pilot { color: rgb(var(--mint-rgb)); }
 .capability-card__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6); }
 .capability-card__icon { display: grid; place-items: center; width: 54px; height: 54px; color: rgb(var(--capability-accent)); border: 1px solid rgba(var(--capability-accent), .35); border-radius: 16px; background: rgba(var(--capability-accent), .1); }
 .capability-card__icon svg { width: 25px; height: 25px; }
